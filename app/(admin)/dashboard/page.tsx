@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Car, Droplet, FileSpreadsheet, KeyRound, ReceiptText, Users } from "lucide-react";
+import { Car, Droplet, FileSpreadsheet, KeyRound, ReceiptText, Users, WalletCards } from "lucide-react";
 import { sql } from "@/lib/db";
 import { numberVi } from "@/lib/utils";
 import { formatDateTime } from "@/lib/time";
@@ -48,6 +48,7 @@ export default async function DashboardPage() {
       <Link href="/transactions" className="quick-link"><span className="quick-icon"><ReceiptText size={20}/></span><span>Lịch sử giao dịch</span></Link>
       <Link href="/consumers" className="quick-link"><span className="quick-icon"><Car size={20}/></span><span>Thiết bị & QR</span></Link>
       <Link href="/authorizations" className="quick-link"><span className="quick-icon"><KeyRound size={20}/></span><span>Phân quyền XSC</span></Link>
+      <Link href="/finance" className="quick-link"><span className="quick-icon"><WalletCards size={20}/></span><span>Ngân sách & chi phí</span></Link>
       <Link href="/reports" className="quick-link"><span className="quick-icon"><FileSpreadsheet size={20}/></span><span>Xuất báo cáo</span></Link>
     </div>
 

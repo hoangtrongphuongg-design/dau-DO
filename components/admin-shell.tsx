@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, Car, FileSpreadsheet, KeyRound, LogOut, Menu, ReceiptText, UserCircle2, Users, X } from "lucide-react";
+import { BarChart3, Car, FileSpreadsheet, KeyRound, LogOut, Menu, ReceiptText, UserCircle2, Users, WalletCards, X } from "lucide-react";
 import { ActionModal } from "@/components/ui/action-modal";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import type { ReactNode } from "react";
@@ -14,6 +14,7 @@ const links = [
   ["/consumers", "Thiết bị & QR", Car],
   ["/employees", "CBCNV", Users],
   ["/authorizations", "Phân quyền XSC", KeyRound],
+  ["/finance", "Ngân sách & chi phí", WalletCards],
   ["/reports", "Báo cáo / Excel", FileSpreadsheet],
 ] as const;
 

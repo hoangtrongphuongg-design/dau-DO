@@ -28,3 +28,12 @@ export function parseVietnamDateTimeLocal(value: string) {
   if (Number.isNaN(d.getTime())) return null;
   return d.toISOString();
 }
+
+export function formatDateTimeLocalInput(value: string | Date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: APP_TIMEZONE,
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, hourCycle: "h23",
+  }).formatToParts(new Date(value));
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value || "";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}

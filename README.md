@@ -1,25 +1,38 @@
-# DẦU XSC V1.0.5
+# DẦU XSC V1.0.6
 
 Web theo dõi lượng dầu Xưởng Sửa chữa nhận trực tiếp từ bồn dầu Xưởng Clinker và sử dụng ngay cho xe/thiết bị/mục đích của XSC.
 
 ## Stack
 Next.js 15 + TypeScript + Tailwind CSS v4 + Neon PostgreSQL + Vercel.
 
-## Cập nhật V1.0.5
-- Thêm favicon giọt dầu màu xanh nhận diện DẦU XSC trên tab trình duyệt.
-- Admin có nút **+ Thêm thiết bị** ngay tại trang `Thiết bị & QR`.
-- Thiết bị mới tự tạo **01 QR cố định duy nhất** khi được tạo.
-- Bỏ hoàn toàn chức năng **Tạo QR mới / Đổi QR** khỏi giao diện và API.
-- Admin có thể sửa tên/vị trí, tạm ngưng/kích hoạt thiết bị, xem QR, sao chép link và in QR.
-- Cập nhật tên `Xe cẩu Grove RT760E - 55 tấn`.
-- Cập nhật tên `Xe nâng vàng - Mỏ Tà Thiết`.
-- Danh mục khởi tạo có thêm `Xe cẩu Mitsubishi 54V-0341` và `Xe cẩu Hino 93A-54383`.
-- Các tác vụ quản trị vẫn dùng modal thông báo giữa màn hình.
+## Cập nhật V1.0.6
+- Thêm khu vực Admin **Ngân sách & chi phí** theo giao diện nhận diện thương hiệu đã chốt.
+- Admin nhập **Tổng ngân sách năm** và bấm **Áp dụng ngân sách**.
+- Admin nhập **Đơn giá theo tháng** và bấm **Áp giá tháng**.
+- Nếu tháng mới chưa có đơn giá, hệ thống tự kế thừa đơn giá gần nhất trước đó.
+- Báo cáo tính tự động: số lít tháng, chi phí tháng, chi phí lũy kế, % ngân sách đã sử dụng và số tiền còn lại.
+- Phần ngân sách/đơn giá/chi phí chỉ nằm trong khu vực Admin; form QR công nhân không thay đổi.
+- Thêm **Bổ sung giao dịch** cho Admin khi CBCNV quên quét QR/quên nhập. Giao dịch được đánh dấu `Admin bổ sung` và lưu lý do + audit.
+- Admin được **chỉnh sửa giao dịch** (thiết bị, CBCNV, thời gian thực tế, số lít, khu vực, ghi chú) nhưng bắt buộc nhập lý do; audit lưu dữ liệu trước/sau.
+- Excel bổ sung cột đơn giá, chi phí, nguồn nhập QR/Admin bổ sung và lý do bổ sung.
+- Giữ nguyên QR cố định trọn vòng đời thiết bị; không có chức năng rotate QR.
+- Favicon/nhận diện thương hiệu và UX modal giữa màn hình tiếp tục được giữ nguyên.
 
-## Cập nhật từ V1.0.4
-Nếu Neon hiện tại đã có dữ liệu, **không chạy lại `db/init.sql`**. Code mới dùng trực tiếp database cũ.
+## Cập nhật database hiện tại từ V1.0.5
+**Không chạy lại `db/init.sql` nếu Neon đang có dữ liệu.**
 
-Các thay đổi tên/2 xe mới mà anh đã chạy SQL thủ công vẫn được giữ nguyên. File `db/patch-v1.0.5.sql` chỉ là bản vá idempotent để dùng khi cần; chạy lại không thay đổi QR token hiện có.
+Chạy **một lần** file:
+
+`db/patch-v1.0.6.sql`
+
+trong Neon SQL Editor. Patch idempotent, có thể chạy lại mà không xóa dữ liệu/QR hiện có.
+
+Patch thêm:
+- `annual_fuel_budgets`
+- `monthly_fuel_prices`
+- `fuel_transactions.entry_method`
+- `fuel_transactions.created_by_admin_id`
+- `fuel_transactions.manual_reason`
 
 ## Biến môi trường Vercel
 ```env
@@ -27,17 +40,17 @@ DATABASE_URL=postgresql://...
 SESSION_SECRET=chuoi-ngau-nhien-toi-thieu-32-ky-tu
 APP_URL=https://dau-diesel.vercel.app
 ```
-`APP_URL` có thể bỏ trống nếu muốn hệ thống tự nhận URL Vercel.
 
 ## Cập nhật GitHub/Vercel
 1. Giải nén ZIP.
-2. Ghi đè toàn bộ nội dung repository hiện tại bằng bộ này.
-3. Commit + Push lên nhánh `main`.
-4. Vercel tự build/deploy.
-5. Không cần thay `DATABASE_URL` hoặc `SESSION_SECRET` đang hoạt động.
+2. Ghi đè toàn bộ nội dung repository hiện tại.
+3. Commit + Push lên `main`.
+4. Chạy `db/patch-v1.0.6.sql` một lần trong Neon SQL Editor.
+5. Vercel tự build/deploy.
+6. Giữ nguyên `DATABASE_URL`, `SESSION_SECRET`, `APP_URL` hiện tại.
 
-## Khởi tạo database mới (chỉ dùng cho project Neon trống)
-Chạy `db/init.sql`, sau đó tạo Admin theo `db/create-admin.sql`.
+## Database mới hoàn toàn
+Chạy `db/init.sql`, sau đó tạo Admin bằng `db/create-admin.sql`.
 
 ## QR
-QR là cố định theo thiết bị. Hệ thống không cung cấp chức năng đổi/rotate QR trong giao diện. Nếu có sự cố đặc biệt cần đổi token, xử lý thủ công ở backend/database sau khi xác minh.
+Mỗi thiết bị có một QR cố định. Sửa tên/vị trí/trạng thái không đổi token QR.
