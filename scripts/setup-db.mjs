@@ -73,14 +73,16 @@ await sql`
   ON CONFLICT (code) DO UPDATE SET name = EXCLUDED.name, owner_unit_id = EXCLUDED.owner_unit_id, active = true
 `;
 
-console.log("4/5 Tạo 7 đối tượng sử dụng dầu XSC...");
+console.log("4/5 Tạo danh mục đối tượng sử dụng dầu XSC...");
 const xsc = await sql`SELECT id FROM units WHERE code = 'XSC' LIMIT 1`;
 const consumers = [
-  ["GRV55", "Xe cẩu Grove 55 tấn", "vehicle", "Nhà máy", false],
+  ["GRV55", "Xe cẩu Grove RT760E - 55 tấn", "vehicle", "Nhà máy", false],
   ["FORD-51D-68340", "Ford 51D-68340", "vehicle", "Nhà máy", false],
   ["FL-GREEN", "Xe nâng xanh", "vehicle", "Nhà máy", false],
   ["FL-YELLOW-NM", "Xe nâng vàng - Nhà máy", "vehicle", "Nhà máy", false],
-  ["FL-MINE", "Xe nâng Mỏ", "vehicle", "Mỏ", false],
+  ["FL-MINE", "Xe nâng vàng - Mỏ Tà Thiết", "vehicle", "Mỏ Tà Thiết", false],
+  ["CRANE-MITSU-54V-0341", "Xe cẩu Mitsubishi 54V-0341", "vehicle", "Nhà máy", false],
+  ["CRANE-HINO-93A-54383", "Xe cẩu Hino 93A-54383", "vehicle", "Nhà máy", false],
   ["GENSET", "Dầu chạy máy phát điện", "purpose", "Theo công việc", false],
   ["CLEANING", "Dầu vệ sinh - tẩy rửa thiết bị", "purpose", "Theo công việc", true]
 ];

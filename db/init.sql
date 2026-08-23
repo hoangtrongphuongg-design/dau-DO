@@ -340,9 +340,9 @@ INSERT INTO fuel_sources (code, name, owner_unit_id, active)
 SELECT 'XCL_MAIN_TANK', 'Bồn dầu Xưởng Clinker', id, true FROM units WHERE code='XCL'
 ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name, owner_unit_id=EXCLUDED.owner_unit_id, active=true;
 
--- 7 đối tượng nhận dầu XSC. QR token chỉ tạo khi chưa có; chạy lại không đổi QR đã in.
+-- Đối tượng nhận dầu XSC. QR token chỉ tạo khi chưa có; chạy lại không đổi QR đã in.
 INSERT INTO fuel_consumers (code,name,owner_unit_id,category,location,qr_token,requires_work_area,active)
-SELECT 'GRV55', 'Xe cẩu Grove 55 tấn', id, 'vehicle', 'Nhà máy', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
+SELECT 'GRV55', 'Xe cẩu Grove RT760E - 55 tấn', id, 'vehicle', 'Nhà máy', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
 ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name, owner_unit_id=EXCLUDED.owner_unit_id, category=EXCLUDED.category, location=EXCLUDED.location, requires_work_area=EXCLUDED.requires_work_area, active=true, updated_at=now();
 INSERT INTO fuel_consumers (code,name,owner_unit_id,category,location,qr_token,requires_work_area,active)
 SELECT 'FORD-51D-68340', 'Ford 51D-68340', id, 'vehicle', 'Nhà máy', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
@@ -354,7 +354,13 @@ INSERT INTO fuel_consumers (code,name,owner_unit_id,category,location,qr_token,r
 SELECT 'FL-YELLOW-NM', 'Xe nâng vàng - Nhà máy', id, 'vehicle', 'Nhà máy', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
 ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name, owner_unit_id=EXCLUDED.owner_unit_id, category=EXCLUDED.category, location=EXCLUDED.location, requires_work_area=EXCLUDED.requires_work_area, active=true, updated_at=now();
 INSERT INTO fuel_consumers (code,name,owner_unit_id,category,location,qr_token,requires_work_area,active)
-SELECT 'FL-MINE', 'Xe nâng Mỏ', id, 'vehicle', 'Mỏ', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
+SELECT 'FL-MINE', 'Xe nâng vàng - Mỏ Tà Thiết', id, 'vehicle', 'Mỏ Tà Thiết', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
+ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name, owner_unit_id=EXCLUDED.owner_unit_id, category=EXCLUDED.category, location=EXCLUDED.location, requires_work_area=EXCLUDED.requires_work_area, active=true, updated_at=now();
+INSERT INTO fuel_consumers (code,name,owner_unit_id,category,location,qr_token,requires_work_area,active)
+SELECT 'CRANE-MITSU-54V-0341', 'Xe cẩu Mitsubishi 54V-0341', id, 'vehicle', 'Nhà máy', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
+ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name, owner_unit_id=EXCLUDED.owner_unit_id, category=EXCLUDED.category, location=EXCLUDED.location, requires_work_area=EXCLUDED.requires_work_area, active=true, updated_at=now();
+INSERT INTO fuel_consumers (code,name,owner_unit_id,category,location,qr_token,requires_work_area,active)
+SELECT 'CRANE-HINO-93A-54383', 'Xe cẩu Hino 93A-54383', id, 'vehicle', 'Nhà máy', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'
 ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name, owner_unit_id=EXCLUDED.owner_unit_id, category=EXCLUDED.category, location=EXCLUDED.location, requires_work_area=EXCLUDED.requires_work_area, active=true, updated_at=now();
 INSERT INTO fuel_consumers (code,name,owner_unit_id,category,location,qr_token,requires_work_area,active)
 SELECT 'GENSET', 'Dầu chạy máy phát điện', id, 'purpose', 'Theo công việc', encode(gen_random_bytes(24),'hex'), false, true FROM units WHERE code='XSC'

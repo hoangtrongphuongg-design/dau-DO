@@ -28,3 +28,10 @@ View `fuel_transactions_effective` trả ra số lít hiệu lực cuối cùng.
 ## Hướng mở rộng sau V1
 
 Cấu trúc dữ liệu đã dùng tên trung tính (`units`, `fuel_consumers`, `fuel_transactions`) để sau này có thể mở rộng cho Xưởng Clinker/toàn Nhà máy, nhưng giao diện và phạm vi V1 hiện chỉ phục vụ XSC.
+
+## QR thiết bị
+
+- Mỗi xe/đối tượng được tạo đúng 01 `qr_token` khi tạo mới.
+- QR dùng cố định theo thiết bị trong suốt vòng đời vận hành.
+- Admin không có chức năng tạo lại/đổi QR trên giao diện.
+- Việc sửa tên, vị trí hoặc trạng thái thiết bị không làm thay đổi `qr_token`.
