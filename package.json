@@ -1,6 +1,6 @@
 {
   "name": "dau-xsc-v1",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -16,7 +16,7 @@
     "clsx": "^2.1.1",
     "jose": "^5.9.6",
     "lucide-react": "^0.468.0",
-    "next": "15.5.2",
+    "next": "15",
     "qrcode": "^1.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -31,7 +31,7 @@
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "eslint": "^9.17.0",
-    "eslint-config-next": "15.5.2",
+    "eslint-config-next": "15",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.2"
   }

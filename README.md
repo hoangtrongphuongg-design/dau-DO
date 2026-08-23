@@ -146,3 +146,9 @@ Xem `.env.example`.
 - Không đưa mật khẩu Admin/PIN dạng rõ lên GitHub.
 - Sau khi đã in QR production, tránh đổi domain. Nếu đổi domain thì in lại QR.
 - Múi giờ nghiệp vụ: `Asia/Ho_Chi_Minh`.
+
+## V1.0.2 – cập nhật Next.js cho Vercel
+
+- Next.js được khai báo theo major `15` để npm/Vercel tự lấy bản vá 15.x mới nhất, tránh phiên bản 15.5.2 đã bị Vercel cảnh báo bảo mật.
+- `eslint-config-next` đồng bộ major `15`.
+- Không kèm `package-lock.json`, vì vậy deployment mới sẽ resolve bản vá 15.x hiện hành trong cùng major, không nhảy lên Next.js 16.
