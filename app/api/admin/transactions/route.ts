@@ -6,6 +6,7 @@ import { audit } from "@/lib/audit";
 import { parseVietnamDateTimeLocal } from "@/lib/time";
 
 const schema=z.object({
+  request_id:z.string().uuid(),
   consumer_id:z.string().uuid(),
   employee_no:z.string().trim().min(1).max(20),
   liters:z.union([z.string(),z.number()]),
@@ -44,10 +45,17 @@ export async function POST(req:Request){
 
   const rows=await sql`
     INSERT INTO fuel_transactions(request_id,source_id,consumer_id,receiver_employee_id,receiver_home_unit_id,consumer_owner_unit_id,liters,work_area,note,occurred_at,entry_method,created_by_admin_id,manual_reason)
-    VALUES(gen_random_uuid(),${String(sources[0].id)}::uuid,${b.consumer_id}::uuid,${String(employee.id)}::uuid,${String(employee.unit_id)}::uuid,${String(consumer.owner_unit_id)}::uuid,${liters},${b.work_area||null},${b.note||null},${occurred}::timestamptz,'admin_manual',${admin.id}::uuid,${b.reason})
+    VALUES(${b.request_id}::uuid,${String(sources[0].id)}::uuid,${b.consumer_id}::uuid,${String(employee.id)}::uuid,${String(employee.unit_id)}::uuid,${String(consumer.owner_unit_id)}::uuid,${liters},${b.work_area||null},${b.note||null},${occurred}::timestamptz,'admin_manual',${admin.id}::uuid,${b.reason})
+    ON CONFLICT (request_id) DO NOTHING
     RETURNING id
   `;
-  const id=String(rows[0].id);
+  let id=rows[0]?.id?String(rows[0].id):"";
+  if(!id){
+    const existing=await sql`SELECT id FROM fuel_transactions WHERE request_id=${b.request_id}::uuid LIMIT 1`;
+    if(!existing.length)return NextResponse.json({error:"Không thể xác định giao dịch sau khi lưu"},{status:500});
+    id=String(existing[0].id);
+    return NextResponse.json({ok:true,id,message:"Giao dịch đã được ghi nhận trước đó; hệ thống không tạo bản ghi trùng."});
+  }
   await audit({actorType:"admin",actorId:admin.id,action:"fuel_transaction_manual_created",entityType:"fuel_transaction",entityId:id,metadata:{employee_no:b.employee_no,consumer_id:b.consumer_id,liters,occurred_at:occurred,work_area:b.work_area||null,note:b.note||null,reason:b.reason}});
   return NextResponse.json({ok:true,id,message:"Đã bổ sung giao dịch và lưu audit."});
 }

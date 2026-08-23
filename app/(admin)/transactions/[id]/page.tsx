@@ -6,10 +6,24 @@ import { AdjustmentForm } from "@/components/adjustment-form";
 
 export default async function TransactionDetail({ params }: { params: Promise<{ id:string }> }) {
   const { id } = await params;
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) notFound();
   const rows = await sql`
-    SELECT t.*, e.employee_no, e.full_name, hu.code AS home_unit, ou.code AS owner_unit,
-      c.name AS consumer_name, s.name AS source_name
-    FROM fuel_transactions_effective t
+    SELECT
+      t.*,
+      CASE WHEN latest.action='void' THEN 0::numeric WHEN latest.action='correct' THEN latest.corrected_liters ELSE t.liters END AS effective_liters,
+      COALESCE(latest.action,'original') AS effective_status,
+      latest.reason AS latest_adjustment_reason,
+      latest.created_at AS latest_adjustment_at,
+      e.employee_no,e.full_name,hu.code AS home_unit,ou.code AS owner_unit,
+      c.name AS consumer_name,s.name AS source_name
+    FROM fuel_transactions t
+    LEFT JOIN LATERAL (
+      SELECT a.action,a.corrected_liters,a.reason,a.created_at
+      FROM fuel_transaction_adjustments a
+      WHERE a.transaction_id=t.id
+      ORDER BY a.created_at DESC,a.id DESC
+      LIMIT 1
+    ) latest ON true
     JOIN employees e ON e.id=t.receiver_employee_id
     JOIN units hu ON hu.id=t.receiver_home_unit_id
     JOIN units ou ON ou.id=t.consumer_owner_unit_id

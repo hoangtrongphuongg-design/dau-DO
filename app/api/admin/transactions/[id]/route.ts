@@ -5,6 +5,7 @@ import { sql } from "@/lib/db";
 import { audit } from "@/lib/audit";
 import { parseVietnamDateTimeLocal } from "@/lib/time";
 
+const idSchema=z.string().uuid();
 const schema=z.object({
   consumer_id:z.string().uuid(), employee_no:z.string().trim().min(1).max(20), liters:z.union([z.string(),z.number()]),
   occurred_at:z.string().min(1), work_area:z.string().trim().max(120).optional().default(""), note:z.string().trim().max(500).optional().default(""),
@@ -14,14 +15,27 @@ function litersValue(v:unknown){const n=Number(String(v).replace(",","."));retur
 
 export async function PATCH(req:Request,{params}:{params:Promise<{id:string}>}){
   const admin=await getAdmin(); if(!admin)return NextResponse.json({error:"Chưa đăng nhập"},{status:401});
-  const {id}=await params; let b:z.infer<typeof schema>;
+  const {id}=await params; if(!idSchema.safeParse(id).success)return NextResponse.json({error:"Mã giao dịch không hợp lệ"},{status:400});
+  let b:z.infer<typeof schema>;
   try{b=schema.parse(await req.json());}catch{return NextResponse.json({error:"Dữ liệu chưa hợp lệ"},{status:400});}
   const liters=litersValue(b.liters);if(!liters)return NextResponse.json({error:"Số lít phải lớn hơn 0"},{status:400});
   const occurred=parseVietnamDateTimeLocal(b.occurred_at);if(!occurred)return NextResponse.json({error:"Ngày giờ chưa hợp lệ"},{status:400});
   const current=await sql`
-    SELECT t.id,t.consumer_id,t.receiver_employee_id,t.receiver_home_unit_id,t.consumer_owner_unit_id,t.liters,t.work_area,t.note,t.occurred_at,t.entry_method,t.effective_liters,t.effective_status,
-           e.employee_no,c.name AS consumer_name
-    FROM fuel_transactions_effective t JOIN employees e ON e.id=t.receiver_employee_id JOIN fuel_consumers c ON c.id=t.consumer_id
+    SELECT
+      t.id,t.consumer_id,t.receiver_employee_id,t.receiver_home_unit_id,t.consumer_owner_unit_id,t.liters,t.work_area,t.note,t.occurred_at,t.entry_method,
+      CASE WHEN latest.action='void' THEN 0::numeric WHEN latest.action='correct' THEN latest.corrected_liters ELSE t.liters END AS effective_liters,
+      COALESCE(latest.action,'original') AS effective_status,
+      e.employee_no,c.name AS consumer_name
+    FROM fuel_transactions t
+    LEFT JOIN LATERAL (
+      SELECT a.action,a.corrected_liters,a.reason,a.created_at
+      FROM fuel_transaction_adjustments a
+      WHERE a.transaction_id=t.id
+      ORDER BY a.created_at DESC,a.id DESC
+      LIMIT 1
+    ) latest ON true
+    JOIN employees e ON e.id=t.receiver_employee_id
+    JOIN fuel_consumers c ON c.id=t.consumer_id
     WHERE t.id=${id}::uuid LIMIT 1`;
   if(!current.length)return NextResponse.json({error:"Không tìm thấy giao dịch"},{status:404});
   const before=current[0]; if(String(before.effective_status)==="void")return NextResponse.json({error:"Giao dịch đã hủy, không thể chỉnh sửa"},{status:400});

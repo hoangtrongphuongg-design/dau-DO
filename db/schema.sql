@@ -119,25 +119,6 @@ CREATE INDEX IF NOT EXISTS idx_transactions_consumer ON fuel_transactions(consum
 CREATE INDEX IF NOT EXISTS idx_transactions_employee ON fuel_transactions(receiver_employee_id, occurred_at DESC);
 CREATE INDEX IF NOT EXISTS idx_security_failures_lookup ON security_failures(purpose, key_hash, failed_at DESC);
 
-CREATE OR REPLACE VIEW fuel_transactions_effective AS
-SELECT
-  t.*,
-  CASE
-    WHEN latest.action = 'void' THEN 0::numeric
-    WHEN latest.action = 'correct' THEN latest.corrected_liters
-    ELSE t.liters
-  END AS effective_liters,
-  COALESCE(latest.action, 'original') AS effective_status,
-  latest.reason AS latest_adjustment_reason,
-  latest.created_at AS latest_adjustment_at
-FROM fuel_transactions t
-LEFT JOIN LATERAL (
-  SELECT a.action, a.corrected_liters, a.reason, a.created_at
-  FROM fuel_transaction_adjustments a
-  WHERE a.transaction_id = t.id
-  ORDER BY a.created_at DESC, a.id DESC
-  LIMIT 1
-) latest ON true;
 
 
 -- DẦU XSC V1.0.6
@@ -189,3 +170,26 @@ CREATE INDEX IF NOT EXISTS idx_monthly_fuel_prices_unit_month
 
 CREATE INDEX IF NOT EXISTS idx_transactions_entry_method
   ON fuel_transactions(entry_method, occurred_at DESC);
+
+-- View được tạo sau khi đã bổ sung toàn bộ cột giao dịch để tránh schema view cũ.
+DROP VIEW IF EXISTS fuel_transactions_effective;
+
+CREATE VIEW fuel_transactions_effective AS
+SELECT
+  t.*,
+  CASE
+    WHEN latest.action = 'void' THEN 0::numeric
+    WHEN latest.action = 'correct' THEN latest.corrected_liters
+    ELSE t.liters
+  END AS effective_liters,
+  COALESCE(latest.action, 'original') AS effective_status,
+  latest.reason AS latest_adjustment_reason,
+  latest.created_at AS latest_adjustment_at
+FROM fuel_transactions t
+LEFT JOIN LATERAL (
+  SELECT a.action, a.corrected_liters, a.reason, a.created_at
+  FROM fuel_transaction_adjustments a
+  WHERE a.transaction_id = t.id
+  ORDER BY a.created_at DESC, a.id DESC
+  LIMIT 1
+) latest ON true;
