@@ -43,7 +43,7 @@ export default async function DashboardPage() {
       <div className="stat"><div className="stat-label">CBCNV nhận dầu tháng</div><div className="stat-value">{numberVi(m.month_people)}</div></div>
     </div>
     <div className="spacer" />
-    <section className="card"><div className="card-header"><strong>Sử dụng theo đối tượng - tháng hiện tại</strong></div><div className="card-body">
+    <section className="card"><div className="card-header"><strong>Lượng dầu nhận theo đối tượng - tháng hiện tại</strong></div><div className="card-body">
       {breakdown.map(r=><div className="bar-row" key={String(r.name)}><div>{String(r.name)}</div><div className="bar-track"><div className="bar-fill" style={{ width:`${Math.max(0,Number(r.liters))/max*100}%` }} /></div><strong style={{ textAlign:"right" }}>{numberVi(r.liters)} L</strong></div>)}
     </div></section>
     <div className="spacer" />

@@ -1,12 +1,12 @@
 # DẦU XSC — V1
 
-Web theo dõi lượng dầu Xưởng Sửa chữa (XSC) nhận từ bồn dầu Xưởng Clinker và sử dụng ngay cho xe/thiết bị/mục đích của XSC.
+Web theo dõi lượng dầu Xưởng Sửa chữa (XSC) nhận trực tiếp từ bồn dầu Xưởng Clinker và sử dụng ngay cho xe/thiết bị/mục đích của XSC.
 
-## Phạm vi V1 đã chốt
+## Nghiệp vụ V1
 
 - Không quản lý tồn dầu tại XSC.
-- Mỗi giao dịch QR đồng thời là: Xưởng Clinker cấp → XSC nhận → sử dụng ngay.
-- 7 đối tượng V1:
+- Mỗi giao dịch QR = Xưởng Clinker cấp → XSC nhận → sử dụng ngay.
+- 7 đối tượng:
   1. Xe cẩu Grove 55 tấn
   2. Ford 51D-68340
   3. Xe nâng xanh
@@ -14,106 +14,135 @@ Web theo dõi lượng dầu Xưởng Sửa chữa (XSC) nhận từ bồn dầu
   5. Xe nâng Mỏ
   6. Dầu chạy máy phát điện
   7. Dầu vệ sinh - tẩy rửa thiết bị
-- Dầu vệ sinh - tẩy rửa bắt buộc chọn khu vực; nếu chọn `Khác` thì bắt buộc nhập nội dung công việc.
-- Không có trường giờ máy.
-- Người nhận dầu: quét QR → nhập SDB → hệ thống hiện tên → nhập PIN 4 số → nhập số lít → xác nhận.
-- CBCNV thuộc XSC mặc định được ghi nhận cho đối tượng XSC.
-- CBCNV đơn vị khác vẫn giữ đơn vị biên chế gốc và chỉ được ghi nhận cho XSC khi Admin cấp quyền tạm thời còn hiệu lực.
-- Không sửa/xóa trực tiếp giao dịch. Admin tạo bản điều chỉnh hoặc hủy, có audit log.
-- QR dùng token ngẫu nhiên; Admin có thể thu hồi/tạo token mới.
+- Dầu vệ sinh - tẩy rửa: bắt buộc chọn khu vực; chọn `Khác` thì bắt buộc nhập nội dung công việc.
+- Không có giờ máy.
+- Người nhận dầu: quét QR → SDB → hiện họ tên → PIN 4 số → số lít → xác nhận.
+- CBCNV XSC mặc định được ghi nhận cho đối tượng XSC.
+- CBCNV đơn vị khác giữ nguyên đơn vị gốc; chỉ được ghi nhận cho XSC khi Admin cấp quyền hỗ trợ theo thời gian.
+- Giao dịch sai không sửa/xóa trực tiếp: Admin tạo điều chỉnh/hủy và hệ thống giữ audit log.
+- QR dùng token ngẫu nhiên, có thể rotate khi cần.
 
-## Dữ liệu CBCNV đã nạp sẵn
+## Dữ liệu khởi tạo
 
-Bộ seed được tạo từ file Excel người dùng cung cấp:
-
-- Tổng: 166 CBCNV
-- XSC: 155
-- Ngoài XSC: 11
-- Mã đơn vị được giữ nguyên đúng file: XSC, PTH, PAM, XKT, XNL, XCL...
-- SDB luôn giữ dạng chuỗi 5 số, không mất số 0 đầu.
-- PIN không lưu dạng rõ trong source; file seed chỉ chứa bcrypt hash.
+- 166 CBCNV từ file Excel đã cung cấp.
+- 155 XSC + 11 CBCNV đơn vị khác.
+- Mã đơn vị giữ nguyên: XSC, PTH, PAM, XKT, XNL, XCL...
+- SDB lưu dạng text 5 số, giữ số 0 đầu.
+- PIN chỉ lưu bcrypt hash trong source/database.
 
 ## Stack
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS v4
-- shadcn/ui theo kiểu source components
+- Next.js App Router + TypeScript
+- Tailwind CSS v4 + shadcn/ui kiểu source component
 - Neon PostgreSQL
 - Vercel
-- ExcelJS để xuất `.xlsx`
+- ExcelJS
 
-## 1. Cài package
+# Cách deploy nhanh: GitHub → Vercel → Neon
+
+## Bước 1 — Đưa code lên GitHub
+
+Giải nén ZIP, tạo repository GitHub và upload toàn bộ nội dung thư mục này vào root repository.
+
+Không upload `.env.local` hoặc mật khẩu dạng rõ.
+
+## Bước 2 — Khởi tạo database Neon
+
+Project Neon đã có sẵn thì mở **Neon SQL Editor** và chạy theo thứ tự:
+
+1. Chạy toàn bộ file `db/init.sql`.
+2. Mở `db/create-admin.sql`, thay `CHANGE_ME` bằng mật khẩu Admin đã chốt rồi Run.
+
+`db/init.sql` có thể chạy lại an toàn: không rotate QR đang có và không ghi đè PIN CBCNV đã thay đổi trên web.
+
+## Bước 3 — Import GitHub repository vào Vercel
+
+Trong Vercel:
+
+1. Add New Project → Import Git Repository.
+2. Framework Preset: Next.js (Vercel tự nhận).
+3. Build Command: giữ mặc định `next build` / `npm run build`.
+4. Output Directory: để mặc định.
+
+Không cần `vercel.json`.
+
+## Bước 4 — Link Neon với Vercel
+
+Có 2 cách, dùng một trong hai:
+
+### Cách A — Link Neon project vào Vercel
+
+Nếu Vercel/Neon integration đã kết nối project, kiểm tra Environment Variables có `DATABASE_URL`.
+
+### Cách B — Nhập thủ công
+
+Copy connection string từ Neon và thêm vào Vercel:
+
+```env
+DATABASE_URL=postgresql://...
+```
+
+## Bước 5 — Thêm biến môi trường Vercel
+
+Bắt buộc:
+
+```env
+DATABASE_URL=postgresql://...
+SESSION_SECRET=<chuỗi ngẫu nhiên tối thiểu 32 ký tự>
+```
+
+Khuyến nghị:
+
+```env
+APP_URL=https://ten-du-an.vercel.app
+```
+
+Nếu chưa khai báo `APP_URL`, code sẽ tự dùng URL production của Vercel khi có. Tuy nhiên trước khi in QR chính thức nên đặt `APP_URL` cố định bằng domain production.
+
+Sau khi thêm/sửa Environment Variables, Redeploy.
+
+## Bước 6 — Kiểm tra
+
+- `/login`: đăng nhập Admin.
+- `/dashboard`: dashboard XSC.
+- `/consumers`: mở/in QR từng đối tượng.
+- Quét thử QR bằng điện thoại và ghi 1 giao dịch test.
+- Kiểm tra `/transactions` và xuất Excel.
+
+# Chạy local (không bắt buộc)
 
 ```bash
 npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-## 2. Tạo Neon PostgreSQL
-
-Tạo project/database Neon, lấy `DATABASE_URL`.
-
-Tạo `.env.local` từ `.env.example`:
-
-```env
-DATABASE_URL="postgresql://..."
-SESSION_SECRET="chuoi-ngau-nhien-it-nhat-32-ky-tu"
-APP_URL="http://localhost:3000"
-BOOTSTRAP_ADMIN_USERNAME="admin"
-BOOTSTRAP_ADMIN_PASSWORD="<mật khẩu Admin đã chốt>"
-```
-
-Không commit `.env.local` lên GitHub.
-
-## 3. Khởi tạo database + dữ liệu
+Nếu muốn dùng script thay vì Neon SQL Editor:
 
 ```bash
 npm run db:setup
 ```
 
-Lệnh này:
+Khi dùng `db:setup`, cần tạm khai báo `BOOTSTRAP_ADMIN_PASSWORD` trong môi trường. Sau khi tạo Admin thì xóa biến này.
 
-- tạo schema;
-- nạp danh mục đơn vị;
-- nạp 166 CBCNV;
-- tạo nguồn `Bồn dầu Xưởng Clinker`;
-- tạo 7 đối tượng sử dụng dầu XSC;
-- tạo/cập nhật tài khoản Admin từ biến môi trường.
+## Environment mẫu
 
-Sau khi Admin đã được bootstrap thành công, nên xóa `BOOTSTRAP_ADMIN_PASSWORD` khỏi Vercel Environment Variables. Chạy lại `db:setup` sau này sẽ không tự ghi đè PIN CBCNV đã đổi trong web.
+Xem `.env.example`.
 
-## 4. Chạy local
+## Bảo mật V1
 
-```bash
-npm run dev
-```
-
-- Admin: `http://localhost:3000/login`
-- QR: Admin vào `Thiết bị & QR` để mở/in từng QR.
-
-## 5. Deploy Vercel
-
-1. Push source lên GitHub.
-2. Import repository vào Vercel.
-3. Khai báo `DATABASE_URL`, `SESSION_SECRET`, `APP_URL`.
-4. `APP_URL` phải là URL production thực tế, ví dụ `https://dau-xsc.vercel.app`.
-5. Chạy `npm run db:setup` một lần với biến bootstrap Admin.
-6. Sau khi kiểm tra đăng nhập thành công, xóa `BOOTSTRAP_ADMIN_PASSWORD` khỏi môi trường production.
-
-## Bảo mật đã có trong V1
-
-- Mật khẩu Admin: bcrypt hash.
+- Admin password: bcrypt hash.
 - PIN CBCNV: bcrypt hash.
-- Session Admin: cookie HttpOnly, SameSite=Lax, ký bằng `SESSION_SECRET`.
-- Rate limit đăng nhập Admin và PIN bằng bảng PostgreSQL, phù hợp môi trường nhiều Vercel instance.
-- QR token ngẫu nhiên, có chức năng rotate.
-- Kiểm tra quyền được thực hiện server-side khi ghi nhận giao dịch.
-- Giao dịch dùng `request_id` unique để giảm nguy cơ ghi trùng do bấm lại/gửi lại request.
-- Mọi điều chỉnh giao dịch và thay đổi quyền quan trọng có audit log.
+- Admin session: HttpOnly + SameSite=Lax + JWT ký bằng `SESSION_SECRET`.
+- Rate limit đăng nhập Admin, lookup CBCNV và PIN.
+- Kiểm tra quyền server-side trước khi lưu giao dịch.
+- QR token ngẫu nhiên, có rotate.
+- `request_id` unique chống ghi trùng do bấm lại/gửi lại request.
+- Điều chỉnh giao dịch và thay đổi quyền có audit log.
 
-## Lưu ý trước khi chạy production
+## Lưu ý
 
-- Không đưa mật khẩu Admin/PIN dạng rõ vào GitHub.
-- Nên đổi `SESSION_SECRET` thành chuỗi ngẫu nhiên mạnh.
-- Sau khi in QR production, nếu đổi domain `APP_URL` thì cần in lại QR vì nội dung URL thay đổi.
-- Thời gian nghiệp vụ được xử lý theo múi giờ Việt Nam `Asia/Ho_Chi_Minh`.
+- Không commit `.env.local`.
+- Không đưa mật khẩu Admin/PIN dạng rõ lên GitHub.
+- Sau khi đã in QR production, tránh đổi domain. Nếu đổi domain thì in lại QR.
+- Múi giờ nghiệp vụ: `Asia/Ho_Chi_Minh`.
