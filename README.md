@@ -54,3 +54,8 @@ Chạy `db/init.sql`, sau đó tạo Admin bằng `db/create-admin.sql`.
 
 ## QR
 Mỗi thiết bị có một QR cố định. Sửa tên/vị trí/trạng thái không đổi token QR.
+
+## V1.0.7
+- Sửa lỗi runtime trang `/finance`: bộ chọn năm đã được tách thành Client Component, không còn truyền event handler từ Server Component.
+- Không thay đổi schema/database so với V1.0.6. Nếu đã chạy `db/patch-v1.0.6.sql` thì không cần chạy lại SQL.
+- Giữ nguyên dữ liệu Neon, QR cố định, ngân sách/đơn giá và toàn bộ nghiệp vụ hiện có.

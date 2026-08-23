@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Banknote, CalendarDays, CircleDollarSign, Droplet, Landmark, TrendingUp, WalletCards } from "lucide-react";
+import { Banknote, CircleDollarSign, Droplet, Landmark, TrendingUp, WalletCards } from "lucide-react";
 import { sql } from "@/lib/db";
 import { numberVi } from "@/lib/utils";
 import { FinanceActions } from "@/components/finance-actions";
+import { FinanceYearSelect } from "@/components/finance-year-select";
 
 function one(v:string|string[]|undefined){return Array.isArray(v)?v[0]:v||"";}
 function currentYearVN(){return Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric"}).format(new Date()));}
@@ -82,7 +83,7 @@ export default async function FinancePage({searchParams}:{searchParams:Promise<R
   return <>
     <div className="finance-head">
       <div><h1 className="page-title">Báo cáo chi phí sử dụng dầu</h1><div className="page-subtitle">Theo dõi ngân sách, đơn giá và chi phí lũy kế của Xưởng Sửa chữa. Chỉ Admin được xem và cập nhật.</div></div>
-      <form method="get" className="finance-year-select"><CalendarDays size={18}/><select name="year" defaultValue={year} onChange={e=>e.currentTarget.form?.submit()}>{Array.from({length:7},(_,i)=>currentYearVN()-3+i).map(y=><option key={y} value={y}>Năm {y}</option>)}</select></form>
+      <FinanceYearSelect year={year} years={Array.from({length:7},(_,i)=>currentYearVN()-3+i)}/>
     </div>
 
     <div className="finance-kpis">
