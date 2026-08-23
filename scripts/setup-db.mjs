@@ -3,7 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
-import bcrypt from "bcryptjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -27,8 +26,27 @@ for (const statement of statements) {
 
 console.log("2/5 Nạp đơn vị và CBCNV...");
 const employees = JSON.parse(await fs.readFile(path.join(root, "data", "employees.seed.json"), "utf8"));
-const unitCodes = [...new Set(employees.map((e) => e.unit_code).concat(["XSC", "XCL"]))].sort();
-for (const code of unitCodes) {
+const officialUnits = [
+  ["BGĐ", "Ban Giám đốc"],
+  ["PTH", "Phòng Tổng hợp"],
+  ["PKT", "Phòng Kế toán"],
+  ["PHC", "Phòng Hậu cần"],
+  ["KTH", "Phòng Kỹ thuật"],
+  ["PAM", "Phòng An toàn Môi trường"],
+  ["PTN", "Phòng Thí nghiệm"],
+  ["XKT", "Xưởng Khai thác"],
+  ["XNL", "Xưởng Nguyên liệu"],
+  ["XCL", "Xưởng Clinker"],
+  ["XXM", "Xưởng Xi măng"],
+  ["XSC", "Xưởng Sửa chữa"],
+];
+for (const [code, name] of officialUnits) {
+  await sql`
+    INSERT INTO units (code, name) VALUES (${code}, ${name})
+    ON CONFLICT (code) DO UPDATE SET name = EXCLUDED.name
+  `;
+}
+for (const code of [...new Set(employees.map((e) => e.unit_code))]) {
   await sql`INSERT INTO units (code) VALUES (${code}) ON CONFLICT (code) DO NOTHING`;
 }
 
@@ -87,10 +105,9 @@ const adminUsername = process.env.BOOTSTRAP_ADMIN_USERNAME || "admin";
 const adminPassword = process.env.BOOTSTRAP_ADMIN_PASSWORD;
 const existing = await sql`SELECT id FROM admin_users WHERE username = ${adminUsername} LIMIT 1`;
 if (adminPassword) {
-  const passwordHash = await bcrypt.hash(adminPassword, 12);
   await sql`
     INSERT INTO admin_users (username, password_hash, active)
-    VALUES (${adminUsername}, ${passwordHash}, true)
+    VALUES (${adminUsername}, crypt(${adminPassword}, gen_salt('bf', 12)), true)
     ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash, active = true, updated_at = now()
   `;
   console.log(`Admin '${adminUsername}' đã được tạo/cập nhật.`);

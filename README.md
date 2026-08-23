@@ -152,3 +152,14 @@ Xem `.env.example`.
 - Next.js được khai báo theo major `15` để npm/Vercel tự lấy bản vá 15.x mới nhất, tránh phiên bản 15.5.2 đã bị Vercel cảnh báo bảo mật.
 - `eslint-config-next` đồng bộ major `15`.
 - Không kèm `package-lock.json`, vì vậy deployment mới sẽ resolve bản vá 15.x hiện hành trong cùng major, không nhảy lên Next.js 16.
+
+## V1.0.3 – sửa luồng đăng nhập Admin và rà soát triển khai
+
+- Admin login xác thực mật khẩu bằng `pgcrypto crypt()` ngay trong Neon, thống nhất với `db/create-admin.sql`.
+- Cookie Admin được gắn trực tiếp trên `NextResponse` của API login/logout.
+- Lỗi đăng nhập ngoài dự kiến luôn trả JSON rõ ràng và ghi chi tiết vào Vercel Logs.
+- Audit login/logout không còn làm hỏng phiên đăng nhập nếu ghi audit tạm thời lỗi.
+- Thêm `/api/health` để kiểm tra kết nối Neon và trạng thái `SESSION_SECRET` mà không lộ giá trị bí mật.
+- `npm run db:setup` tạo Admin bằng cùng cơ chế `pgcrypto` với Neon SQL Editor.
+- Bổ sung đủ danh mục 12 mã đơn vị/phòng/xưởng chính thức của Nhà máy.
+- Với database đã khởi tạo từ V1.0.2, có thể chạy `db/patch-v1.0.3.sql`; patch không thay PIN, QR, giao dịch hoặc mật khẩu Admin.

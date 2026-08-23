@@ -142,13 +142,19 @@ LEFT JOIN LATERAL (
   LIMIT 1
 ) latest ON true;
 
--- Đơn vị
-INSERT INTO units (code) VALUES ('PAM') ON CONFLICT (code) DO NOTHING;
-INSERT INTO units (code) VALUES ('PTH') ON CONFLICT (code) DO NOTHING;
-INSERT INTO units (code) VALUES ('XCL') ON CONFLICT (code) DO NOTHING;
-INSERT INTO units (code) VALUES ('XKT') ON CONFLICT (code) DO NOTHING;
-INSERT INTO units (code) VALUES ('XNL') ON CONFLICT (code) DO NOTHING;
-INSERT INTO units (code) VALUES ('XSC') ON CONFLICT (code) DO NOTHING;
+-- Đơn vị/phòng ban Nhà máy
+INSERT INTO units (code, name) VALUES ('BGĐ', 'Ban Giám đốc') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('PTH', 'Phòng Tổng hợp') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('PKT', 'Phòng Kế toán') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('PHC', 'Phòng Hậu cần') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('KTH', 'Phòng Kỹ thuật') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('PAM', 'Phòng An toàn Môi trường') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('PTN', 'Phòng Thí nghiệm') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('XKT', 'Xưởng Khai thác') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('XNL', 'Xưởng Nguyên liệu') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('XCL', 'Xưởng Clinker') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('XXM', 'Xưởng Xi măng') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
+INSERT INTO units (code, name) VALUES ('XSC', 'Xưởng Sửa chữa') ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name;
 
 -- CBCNV + PIN đã hash bcrypt; chạy lại không ghi đè PIN đã đổi trên web.
 WITH seed(employee_no, full_name, unit_code, job_title, pin_hash) AS (
