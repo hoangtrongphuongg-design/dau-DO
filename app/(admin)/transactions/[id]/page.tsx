@@ -4,6 +4,8 @@ import { formatDateTime, formatDateTimeLocalInput } from "@/lib/time";
 import { numberVi } from "@/lib/utils";
 import { AdjustmentForm } from "@/components/adjustment-form";
 
+function entryLabel(entryMethod:unknown,manualReason:unknown){if(String(entryMethod)!=="admin_manual")return "Quét QR";return /cập nhật lịch sử bởi admin/i.test(String(manualReason||""))?"Lịch sử":"Admin bổ sung";}
+
 export default async function TransactionDetail({ params }: { params: Promise<{ id:string }> }) {
   const { id } = await params;
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) notFound();
@@ -44,7 +46,7 @@ export default async function TransactionDetail({ params }: { params: Promise<{ 
     <div className="card"><div className="card-body"><div className="kv">
       <div>Thời gian</div><strong>{formatDateTime(String(t.occurred_at))}</strong>
       <div>Nguồn dầu</div><strong>{String(t.source_name)}</strong>
-      <div>Nguồn nhập</div><strong>{String(t.entry_method)==="admin_manual"?"Admin bổ sung":"Quét QR"}</strong>
+      <div>Nguồn nhập</div><strong>{entryLabel(t.entry_method,t.manual_reason)}</strong>
       <div>Người nhận</div><strong>{String(t.employee_no)} - {String(t.full_name)} ({String(t.home_unit)})</strong>
       <div>Đối tượng</div><strong>{String(t.consumer_name)} ({String(t.owner_unit)})</strong>
       <div>Số lít gốc</div><strong>{numberVi(t.liters)} L</strong>

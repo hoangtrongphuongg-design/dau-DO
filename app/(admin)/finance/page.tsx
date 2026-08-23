@@ -8,7 +8,8 @@ import { FinanceYearSelect } from "@/components/finance-year-select";
 function one(v:string|string[]|undefined){return Array.isArray(v)?v[0]:v||"";}
 function currentYearVN(){return Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric"}).format(new Date()));}
 function currentMonthVN(){return Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Ho_Chi_Minh",month:"numeric"}).format(new Date()));}
-function money(v:number|string){return `${new Intl.NumberFormat("vi-VN",{maximumFractionDigits:0}).format(Number(v||0))} đ`;}
+function money(v:number|string){return `${new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2}).format(Number(v||0))} đ`;}
+function priceVi(v:number|string){return new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2}).format(Number(v||0));}
 
 function BudgetChart({rows,budget}:{rows:Array<{month:number;cumulative:number}>;budget:number}){
   const w=760,h=245,pad=34;
@@ -118,14 +119,14 @@ export default async function FinancePage({searchParams}:{searchParams:Promise<R
       <section className="card">
         <div className="finance-section-title"><div><strong>Chi tiết chi phí theo tháng</strong><span>Tháng không nhập giá mới sẽ dùng giá gần nhất trước đó.</span></div></div>
         <div className="table-wrap"><table><thead><tr><th>Tháng</th><th>Số lít</th><th>Đơn giá</th><th>Chi phí tháng</th><th>Chi phí lũy kế</th><th>% NS đã dùng</th></tr></thead><tbody>
-          {rows.map(r=><tr key={r.month} className={r.month===selectedMonth?"finance-current-row":""}><td><strong>{String(r.month).padStart(2,"0")}/{year}</strong>{!r.explicit&&r.price>0?<div className="price-inherited">Kế thừa</div>:null}</td><td>{numberVi(r.liters)} L</td><td>{r.price?money(r.price).replace(" đ",""):"-"} {r.price?"đ/L":""}</td><td>{money(r.cost)}</td><td><strong>{money(r.cumulative)}</strong></td><td>{budget?`${numberVi(r.percent)}%`:'-'}</td></tr>)}
+          {rows.map(r=><tr key={r.month} className={r.month===selectedMonth?"finance-current-row":""}><td><strong>{String(r.month).padStart(2,"0")}/{year}</strong>{!r.explicit&&r.price>0?<div className="price-inherited">Kế thừa</div>:null}</td><td>{numberVi(r.liters)} L</td><td>{r.price?priceVi(r.price):"-"} {r.price?"đ/L":""}</td><td>{money(r.cost)}</td><td><strong>{money(r.cumulative)}</strong></td><td>{budget?`${numberVi(r.percent)}%`:'-'}</td></tr>)}
         </tbody></table></div>
       </section>
 
       <section className="card">
         <div className="finance-section-title"><div><strong>Lịch sử đơn giá năm {year}</strong><span>Chỉ hiển thị các tháng Admin chủ động áp giá.</span></div><CircleDollarSign size={21}/></div>
         <div className="table-wrap"><table><thead><tr><th>Tháng</th><th>Đơn giá</th><th>Admin</th></tr></thead><tbody>
-          {history.map(r=><tr key={String(r.effective_month)}><td>{new Intl.DateTimeFormat("vi-VN",{timeZone:"UTC",month:"2-digit",year:"numeric"}).format(new Date(String(r.effective_month)))}</td><td><strong>{money(Number(r.price_per_liter)).replace(" đ","")} đ/L</strong></td><td>{String(r.username||"Admin")}</td></tr>)}
+          {history.map(r=><tr key={String(r.effective_month)}><td>{new Intl.DateTimeFormat("vi-VN",{timeZone:"UTC",month:"2-digit",year:"numeric"}).format(new Date(String(r.effective_month)))}</td><td><strong>{priceVi(Number(r.price_per_liter))} đ/L</strong></td><td>{String(r.username||"Admin")}</td></tr>)}
           {!history.length&&<tr><td colSpan={3} style={{textAlign:"center",color:"#718095"}}>Chưa có đơn giá nào được nhập trong năm.</td></tr>}
         </tbody></table></div>
         <div className="finance-note"><Banknote size={17}/><span>Chi phí giao dịch được tính theo tháng phát sinh thực tế. Khi tháng sau chưa có giá mới, hệ thống tự dùng đơn giá gần nhất trước đó.</span></div>

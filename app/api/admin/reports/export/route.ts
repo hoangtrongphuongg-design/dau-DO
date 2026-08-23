@@ -72,15 +72,15 @@ export async function GET(req:Request){
     ws.addRow({
       stt:i+1,time:formatDateTime(String(r.occurred_at)),source:safeExcelText(r.source_name),sdb:safeExcelText(r.employee_no),name:safeExcelText(r.full_name),
       home:safeExcelText(r.home_unit),consumer:safeExcelText(r.consumer_name),owner:safeExcelText(r.owner_unit),area:safeExcelText(r.work_area||""),
-      original:Number(r.liters),effective,price:price||"",cost:price?effective*price:"",entry:String(r.entry_method)==="admin_manual"?"Admin bổ sung":"QR",
+      original:Number(r.liters),effective,price:price||"",cost:price?effective*price:"",entry:String(r.entry_method)==="admin_manual"?(/cập nhật lịch sử bởi admin/i.test(String(r.manual_reason||""))?"Lịch sử":"Admin bổ sung"):"Quét QR",
       status:safeExcelText(r.effective_status),note:safeExcelText(r.note||""),manualReason:safeExcelText(r.manual_reason||""),reason:safeExcelText(r.latest_adjustment_reason||"")
     });
   });
   ws.getRow(1).font={bold:true};
   ws.views=[{state:"frozen",ySplit:1}];
   ws.autoFilter={from:"A1",to:"R1"};
-  ws.getColumn("price").numFmt="#,##0";
-  ws.getColumn("cost").numFmt="#,##0";
+  ws.getColumn("price").numFmt="#,##0.00";
+  ws.getColumn("cost").numFmt="#,##0.00";
   const buffer=await wb.xlsx.writeBuffer();
   const bytes=new Uint8Array(buffer);
   const stamp=new Date().toISOString().slice(0,10);
