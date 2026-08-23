@@ -1,0 +1,8 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { getAdmin } from "@/lib/auth";
+import { sql } from "@/lib/db";
+import { audit } from "@/lib/audit";
+const schema=z.object({action:z.enum(["correct","void"]),corrected_liters:z.union([z.string(),z.number()]).nullable().optional(),reason:z.string().trim().min(3).max(500)});
+function liters(v:unknown){const n=Number(String(v).replace(",","."));return Number.isFinite(n)&&n>0?Math.round(n*100)/100:null;}
+export async function POST(req:Request,{params}:{params:Promise<{id:string}>}){const admin=await getAdmin();if(!admin)return NextResponse.json({error:"Chưa đăng nhập"},{status:401});const {id}=await params;let b;try{b=schema.parse(await req.json())}catch{return NextResponse.json({error:"Dữ liệu không hợp lệ"},{status:400})}const exists=await sql`SELECT id FROM fuel_transactions WHERE id=${id}::uuid LIMIT 1`;if(!exists.length)return NextResponse.json({error:"Không tìm thấy giao dịch"},{status:404});const corrected=b.action==="correct"?liters(b.corrected_liters):null;if(b.action==="correct"&&!corrected)return NextResponse.json({error:"Số lít phải lớn hơn 0"},{status:400});const rows=await sql`INSERT INTO fuel_transaction_adjustments(transaction_id,action,corrected_liters,reason,created_by) VALUES(${id}::uuid,${b.action},${corrected},${b.reason},${admin.id}::uuid) RETURNING id`;await audit({actorType:"admin",actorId:admin.id,action:`fuel_transaction_${b.action}`,entityType:"fuel_transaction",entityId:id,metadata:{adjustment_id:String(rows[0].id),corrected_liters:corrected,reason:b.reason}});return NextResponse.json({ok:true});}

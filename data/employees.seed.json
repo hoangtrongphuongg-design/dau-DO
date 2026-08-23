@@ -1,0 +1,1164 @@
+[
+  {
+    "employee_no": "19033",
+    "full_name": "Vũ Hoàng Anh",
+    "unit_code": "PTH",
+    "job_title": "NV lái xe văn phòng",
+    "pin_hash": "$2b$08$GSXeT35x3S3G6R5b0hDs2uIwFTBI4L2lWXkYlh3FrIO86HATSV06K"
+  },
+  {
+    "employee_no": "13007",
+    "full_name": "Nguyễn Huỳnh Ngọc Dương",
+    "unit_code": "PTH",
+    "job_title": "NV lái xe văn phòng",
+    "pin_hash": "$2b$08$nBqzEpIg40swv9QlyNfQeuGF1woi4IWISWyQ2mNZcdVP8vL4c1dbq"
+  },
+  {
+    "employee_no": "15039",
+    "full_name": "Đặng Cao Nguyên",
+    "unit_code": "PTH",
+    "job_title": "NV lái xe văn phòng",
+    "pin_hash": "$2b$08$vMTwPlYG85wm5H9uJUXaBeJq3q9n4.MfAPhBbLoqEiVUAbONqBaqi"
+  },
+  {
+    "employee_no": "06136",
+    "full_name": "Đặng Ngọc Quang",
+    "unit_code": "PTH",
+    "job_title": "NV lái xe văn phòng",
+    "pin_hash": "$2b$08$vwp05x7.B4YyHnza2LqpcOGlgYXoLDKM0f.ap8bvxyKTzadkc226q"
+  },
+  {
+    "employee_no": "90025",
+    "full_name": "Huỳnh Văn Tâm",
+    "unit_code": "PTH",
+    "job_title": "NV lái xe văn phòng",
+    "pin_hash": "$2b$08$dSdjxBzlyZXw7vf2J0hwSOr6tFY9zOHDU6/kzdUesZgeivwA3HMpS"
+  },
+  {
+    "employee_no": "18041",
+    "full_name": "Phạm Tuấn Vương",
+    "unit_code": "PTH",
+    "job_title": "NV lái xe văn phòng",
+    "pin_hash": "$2b$08$pjuKLsW8ciqsLInkjcQ7dO15p.g8iu5g0FrERRchQ1AAv8vWGxFzC"
+  },
+  {
+    "employee_no": "06065",
+    "full_name": "Hồ Anh Tuấn",
+    "unit_code": "PAM",
+    "job_title": "NV lái xe vệ sinh môi trường",
+    "pin_hash": "$2b$08$ThECMM2zbGAry0wx1TLN6uoS57ZohoZGjewRzDGYhiF/YzHj5vt/W"
+  },
+  {
+    "employee_no": "95103",
+    "full_name": "Trần Thái Dương",
+    "unit_code": "XKT",
+    "job_title": "Nhân viên lái xe",
+    "pin_hash": "$2b$08$JGwdVmGyySJxtxGo1QkYXOgIEqbwYF80dnuSq1.Mj2Nt.jFBloqBa"
+  },
+  {
+    "employee_no": "13101",
+    "full_name": "Phạm Duy",
+    "unit_code": "XKT",
+    "job_title": "CN Lái xe tải ≥ 20T",
+    "pin_hash": "$2b$08$s.urTQ2wPnvPngGPE.mwNez/5we9/bWzr52/bY4Cuv/ymLdX8C1gC"
+  },
+  {
+    "employee_no": "13003",
+    "full_name": "Đỗ Phi Long",
+    "unit_code": "XNL",
+    "job_title": "Nhân viên lái xe",
+    "pin_hash": "$2b$08$0gRA94KthQplh3HpC5Cza.Vb4i3CCc9SuyZn1/cjipB96N6Bt5Bg6"
+  },
+  {
+    "employee_no": "20061",
+    "full_name": "Nguyễn Anh Tuấn",
+    "unit_code": "XCL",
+    "job_title": "Nhân viên lái xe",
+    "pin_hash": "$2b$08$U2RoijpwcFkaRX0f/CzWYehGoAZtTMGE4pWrBPD7iJ6Hym.ynJ3BW"
+  },
+  {
+    "employee_no": "21093",
+    "full_name": "Phạm Tuấn Anh",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối",
+    "pin_hash": "$2b$08$m.iEojRpaDnR6S0xiM/2Jes8cVMs0HNiKGgtwebBtZq9hbbumq5YW"
+  },
+  {
+    "employee_no": "16070",
+    "full_name": "Hoàng Anh",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện khu vực mỏ ca",
+    "pin_hash": "$2b$08$QyWeTd0.SwrFSkTn1groHe/pQR6gSlQD/oS9uDpZRyMDBpYv4j0ba"
+  },
+  {
+    "employee_no": "13059",
+    "full_name": "Trần Công Âu",
+    "unit_code": "XSC",
+    "job_title": "Phó quản đốc",
+    "pin_hash": "$2b$08$j0IM22qn/Ca/RphRwlcGmOdaodW.rL6OA/PM.OeZCK7OgQRbCfIv."
+  },
+  {
+    "employee_no": "06056",
+    "full_name": "Thái Văn Bảy",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí nghiền than, bột liệu",
+    "pin_hash": "$2b$08$IuIXmEjV15pcdSPHo/tteu.NyLMBKDIQGzt9blHfnxbtmu0AUf6RS"
+  },
+  {
+    "employee_no": "06034",
+    "full_name": "Nguyễn Văn Bẩy",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện TBPT",
+    "pin_hash": "$2b$08$o7JGvPhKA6rY1TpZ4cpnZebKi0ILQAOqf9ARpLniql1hjCZuW029O"
+  },
+  {
+    "employee_no": "21092",
+    "full_name": "Nguyễn Duy Bình",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$igRe3jkPK5ME0rCMX1XeUeVNvFRj2GIyhFjT2ve/sOsA65Ll02JV2"
+  },
+  {
+    "employee_no": "14068",
+    "full_name": "Phạm Văn Bình",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí nghiền xi măng",
+    "pin_hash": "$2b$08$5SRRyBC3s6de7JLqzoZJsuXc1AtTW0tvD1RA.8Wh1BbZw75ers/KW"
+  },
+  {
+    "employee_no": "06101",
+    "full_name": "Lê Quang Bình",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện động cơ",
+    "pin_hash": "$2b$08$J78GbDI3r6vfaJpMrPsk8.9OVjanIMlrzAFjPraobc9uIVbhpA0oG"
+  },
+  {
+    "employee_no": "18013",
+    "full_name": "Đào Văn Châu",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện khu vực mỏ ca",
+    "pin_hash": "$2b$08$5Q2KN60Yukjgz.vd9AMBoexE.OUfg8oB7YjVDtN7ubfOiFMdPJfgS"
+  },
+  {
+    "employee_no": "13097",
+    "full_name": "Hà Văn Chiến",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí lò",
+    "pin_hash": "$2b$08$l1Nu1XvhZtpctW7bU3v0LOJwCZl2sVyxeFrukekx5/PZVxk9pbPrG"
+  },
+  {
+    "employee_no": "06264",
+    "full_name": "Nguyễn Văn Chỉnh",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$HRcOr/jGQb6RNPHujuEtLefUEH6UdewDRtfYzojM1gYNeGnf70vHm"
+  },
+  {
+    "employee_no": "23085",
+    "full_name": "Hoàng Cảnh Chung",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí chuẩn bị liệu",
+    "pin_hash": "$2b$08$U2NZ0wLbULgyHFwoAr9SceVk1Gvnqh0B57oBbrXP3ASVvauQkLX0u"
+  },
+  {
+    "employee_no": "06268",
+    "full_name": "Nguyễn Thành Chung",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$g6lYeW4A5ElY0qqf1vmwredT.nv2/MQH7xshe6OlVD9gKOqXX.ebm"
+  },
+  {
+    "employee_no": "17064",
+    "full_name": "Nguyễn Xuân Chung",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$t9cy/.zHC1Sb9nX9Fxi.l.ng/ErifVCEH6LMmaY13MgNsRkJxmMh."
+  },
+  {
+    "employee_no": "06059",
+    "full_name": "Khổng Quốc Cơ",
+    "unit_code": "XSC",
+    "job_title": "CN gia công cơ khí",
+    "pin_hash": "$2b$08$tCmr84UdtCHSpZvHOYUY1ecrt3mDAX8TQmUUWPW6.w5QTEfXD8nqa"
+  },
+  {
+    "employee_no": "18053",
+    "full_name": "Vũ Văn Cường",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí nghiền than, bột liệu",
+    "pin_hash": "$2b$08$Q/YZ6ZYR.6esZ54OGY0WGe4uKsfOtUE1oJJtW65UTOdtdN526MJiC"
+  },
+  {
+    "employee_no": "22157",
+    "full_name": "Võ Đức Cường",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện động cơ",
+    "pin_hash": "$2b$08$qGH3BRhTVNmo9r8u.AwI5OLB3VTiW4LTD8Bd27CNdbq5s0Po6KcnS"
+  },
+  {
+    "employee_no": "26006",
+    "full_name": "Nguyễn Trọng Mạnh Cường",
+    "unit_code": "XSC",
+    "job_title": "NV vận hành trung tâm hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$8Z7MCFP3Qtmxexmms0w9x.Ot..hzbjHF6ubPEOyz0DkEKHnaDHfTC"
+  },
+  {
+    "employee_no": "18016",
+    "full_name": "Hồ Đại",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí thiết bị phụ trợ",
+    "pin_hash": "$2b$08$Blyne9AKP4rZhVqSMM8cV.Zvc2zT.12UEvYO9kuoZgIHvSu26rMtC"
+  },
+  {
+    "employee_no": "06031",
+    "full_name": "Nguyễn Đức Đạo",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$wdbhxPAuxs5Pb8KKMtpym.tUzRSazxbX0MTWw7A1mbirnWNqSgHvi"
+  },
+  {
+    "employee_no": "17062",
+    "full_name": "Lê Văn Diện",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện động cơ",
+    "pin_hash": "$2b$08$Xfz2cX7GS21P1oGRP70R8utvV7NuCLodQwzcROJhzmHrYcDaP5ONW"
+  },
+  {
+    "employee_no": "06281",
+    "full_name": "Nguyễn Trung Đông",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa điện động cơ",
+    "pin_hash": "$2b$08$VSRaMA45v5cDbLl99NFF3uzO6C1qufioWT9ZdOP4DpMHbpy/XeSF."
+  },
+  {
+    "employee_no": "23106",
+    "full_name": "Đoàn Trung Du",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí lò",
+    "pin_hash": "$2b$08$XUarpZaRlCoDxSfNmps4uO80hubGd/0H9Pq1ptc7097bLeuxmiodq"
+  },
+  {
+    "employee_no": "13095",
+    "full_name": "Nguyễn Công Đức",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí nghiền than, bột liệu",
+    "pin_hash": "$2b$08$15sHY0yTDOzVRvb/VfOFHuwnxD23XRaULFKqnKsCmcfHuEGJ5T3GS"
+  },
+  {
+    "employee_no": "22161",
+    "full_name": "Phạm Hùng Đức",
+    "unit_code": "XSC",
+    "job_title": "CN lái xe cơ giới",
+    "pin_hash": "$2b$08$H.LLZi4FSUpC0T9w79GhcOXZTjtzNQqCBzUK75BzV0JLy9rfgQMAe"
+  },
+  {
+    "employee_no": "17075",
+    "full_name": "Đỗ Tiến Dũng",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng bôi trơn",
+    "pin_hash": "$2b$08$vPH2FHX7upkfQlokf84xXe9/cdLl/059QHitgpJ7t4rhvfbjBubHG"
+  },
+  {
+    "employee_no": "10003",
+    "full_name": "Phan Văn Dũng",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$WzGvC579OxbVB70A6RH4D.qE5gMtvEaGq55CY2TKCfZ4pzJ3L2zqK"
+  },
+  {
+    "employee_no": "13116",
+    "full_name": "Nguyễn Tiến Dũng",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa điện ca",
+    "pin_hash": "$2b$08$4T0Sdo3V2157n5mI1BtHEuzyQDI28ezWDdpOGTeJB1JHzsPUrsKWy"
+  },
+  {
+    "employee_no": "06282",
+    "full_name": "Trần Văn Dũng",
+    "unit_code": "XSC",
+    "job_title": "CN trạm điện ca",
+    "pin_hash": "$2b$08$aTqq3VMoA0M2rsNWstiR5eV1IOxvpbt0KjUvyfn1CtJoVi3HyS4eG"
+  },
+  {
+    "employee_no": "20087",
+    "full_name": "Phan Đức Dũng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$B56R5s4fBy8L2lAfSHbHreQ7brVq6AJDaWnEsStzPuadblFkeuuX6"
+  },
+  {
+    "employee_no": "22184",
+    "full_name": "Đỗ Danh Dũng",
+    "unit_code": "XSC",
+    "job_title": "NV kế hoạch bảo trì ngăn ngừa điện",
+    "pin_hash": "$2b$08$jJzE/tjRBUhePfoXBfg65eWyUKe40qUnGaZ8GONYorfKcuFoxEK5m"
+  },
+  {
+    "employee_no": "06182",
+    "full_name": "Phan Quang Dương",
+    "unit_code": "XSC",
+    "job_title": "CN lái xe cơ giới",
+    "pin_hash": "$2b$08$/H1TgHN.lJic8IspXa9h/eOvNWXx9WV5q8REzmxRZwrBzh7Dk3zAW"
+  },
+  {
+    "employee_no": "10094",
+    "full_name": "Phạm Văn Đường",
+    "unit_code": "XSC",
+    "job_title": "CN gia công cơ khí",
+    "pin_hash": "$2b$08$elRNy39RpYduNUmQTFBTKO2x47sYIV0aEK7pk6Fy7007rfWJmn0ca"
+  },
+  {
+    "employee_no": "26005",
+    "full_name": "Lê Hữu Duy",
+    "unit_code": "XSC",
+    "job_title": "NV vận hành trung tâm hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$2Akb4OVomUGkoxEWzTx4Ne0CMyWORsetY50kwI7IFH9deb8pi3NCS"
+  },
+  {
+    "employee_no": "23100",
+    "full_name": "Tăng Vũ Em",
+    "unit_code": "XSC",
+    "job_title": "ĐC SC cơ khí lò, nghiền than, bột liệu",
+    "pin_hash": "$2b$08$cEQfsxLTfjJc5qSlP/5pQukfneyeuZBdvfwOSKUBhWdIO1JNGSlQe"
+  },
+  {
+    "employee_no": "08016",
+    "full_name": "Võ Minh Hải",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí TBPT",
+    "pin_hash": "$2b$08$cwU2QQBiGhRM5UKwuKbGpOaRxwewxjkbm.m.BNN4usrPPfJ2WgfHS"
+  },
+  {
+    "employee_no": "13093",
+    "full_name": "Lê Hữu Hải",
+    "unit_code": "XSC",
+    "job_title": "CN lái xe cẩu tải trọng ≥ 50T",
+    "pin_hash": "$2b$08$yu2CiYf2JLtKbkXhIaPQ6upsnyGpQa.GlnHbAmOA8mUEnEQms3Eki"
+  },
+  {
+    "employee_no": "20064",
+    "full_name": "Phùng Đức Hải",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$tW15Bcn.fGcYXRRSq9LsQ.bZemf2IldZHt8V8VWqYB634t5aOuH/K"
+  },
+  {
+    "employee_no": "06195",
+    "full_name": "Nguyễn Hồng Hải",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$rdI3qFtkRJlYjAtE5IZmR.56vcG7jCvkfItZkblbhdM2FJsqnPEfK"
+  },
+  {
+    "employee_no": "12018",
+    "full_name": "Bùi Đại Hải",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện TBPT",
+    "pin_hash": "$2b$08$x.623qyn.ZpQMeFpMRuLzuImEnPMQf55yJ.rn8KbApMSE4IummV8i"
+  },
+  {
+    "employee_no": "26001",
+    "full_name": "Nguyễn Đăng Hải",
+    "unit_code": "XSC",
+    "job_title": "CN vận hành thiết bị hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$OBouXsc.9Hr5deTPgOUPDexWDTKAWypoMCtpe62hoRXDdtjHHThDy"
+  },
+  {
+    "employee_no": "10006",
+    "full_name": "Vũ Văn Hân",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí nghiền xi măng",
+    "pin_hash": "$2b$08$lHbGzuJ83nLkgdxNE16GweagLdu6UeijIPCBIJpyFeu6Md9MfVTBO"
+  },
+  {
+    "employee_no": "13085",
+    "full_name": "Phan Thanh Hạnh",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$g2cBZ4DJ8MW01oSmhN7.4eRIUlOyX7RgdbIq6rEO3bURvi2FrrZvW"
+  },
+  {
+    "employee_no": "21095",
+    "full_name": "Phạm Văn Hảo",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$Rk.3k614/DtNoxoaKbb7yeStbj0LO6MHgF95GmKlHVP1u5WAH3qDG"
+  },
+  {
+    "employee_no": "13113",
+    "full_name": "Nguyễn Trọng Hiệp",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí thiết bị phụ trợ",
+    "pin_hash": "$2b$08$csCxSA/xsV.xlT8DzPvmLeXFMerDchU0x1.Ge5pX/nt9oH.xjlpZi"
+  },
+  {
+    "employee_no": "06067",
+    "full_name": "Triệu Văn Hiếu",
+    "unit_code": "XSC",
+    "job_title": "CN trạm điện ca",
+    "pin_hash": "$2b$08$yeEAVPBB4uX5Pfac6ECGw.jTPKAN07w6MKMEhEtO9qyO1HaCzWY.y"
+  },
+  {
+    "employee_no": "16031",
+    "full_name": "Vũ Hòa",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện động cơ",
+    "pin_hash": "$2b$08$1E89qDnoyUHpmvu7L6RhTOSsS89Qgf17O9VPs44/mqhBmJYHNL1Ti"
+  },
+  {
+    "employee_no": "26007",
+    "full_name": "Nguyễn Đăng Hòa",
+    "unit_code": "XSC",
+    "job_title": "NV vận hành trung tâm hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$WbHleb.CZMul4CTzbSwnAuLjGlfqEfHZIw6k0HJ38kx2NdxUvvRgW"
+  },
+  {
+    "employee_no": "09192",
+    "full_name": "Lê Đăng Hội",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí nghiền than, bột liệu",
+    "pin_hash": "$2b$08$g0WG/vnR2o8gmRX0kiposO7Nb/fuTTIl1NxyaN.1aLittvMa4c9cS"
+  },
+  {
+    "employee_no": "06188",
+    "full_name": "Nguyễn Văn Huân",
+    "unit_code": "XSC",
+    "job_title": "CN lái xe cẩu tải trọng ≥ 50T",
+    "pin_hash": "$2b$08$slIEupx7gfBUPu88cA5Qt.ZmFMXZrf7Xmo5XATURqDGlqwOu.o1da"
+  },
+  {
+    "employee_no": "18051",
+    "full_name": "Nguyễn Chí Hùng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$n9tppsQRiIqbzd/GOUajruI9SCWT0/3yDnerqW34LwI0B7I3vs/7m"
+  },
+  {
+    "employee_no": "11070",
+    "full_name": "Lê Văn Hùng",
+    "unit_code": "XSC",
+    "job_title": "NV kế hoạch BTNN cơ khí",
+    "pin_hash": "$2b$08$LNYIcF3KljcU7XlBZOhkzOnPtRRa/V6rAMHlSnKn07GtVTHXiKDtC"
+  },
+  {
+    "employee_no": "08015",
+    "full_name": "Nguyễn Mạnh Hùng",
+    "unit_code": "XSC",
+    "job_title": "Đốc công sửa chữa điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$0g7rIF1CV.EMOivmdFb/6uSzz1mJquaLVMwx4AyPGwjihphaTrat2"
+  },
+  {
+    "employee_no": "06019",
+    "full_name": "Mai Viết Hùng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện TBPT",
+    "pin_hash": "$2b$08$hEs42ys88dpvK73yWPAHwu29hrcXNDa8J.0Bqp9Em/eZC01mzYZsG"
+  },
+  {
+    "employee_no": "10016",
+    "full_name": "Nguyễn Thanh Hưng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí nghiền xi măng",
+    "pin_hash": "$2b$08$OW3sixD9Wreh7eUGKeA4ruOvP0GL0H3GI1dfeUvxPRAi0UAvz/Te2"
+  },
+  {
+    "employee_no": "06270",
+    "full_name": "Trần Đại Hữu",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$ZiTK1EAn7hwDCBS0jshjfOgaypujZy/jOWsTrb5awJdFkoVt6ePX2"
+  },
+  {
+    "employee_no": "18030",
+    "full_name": "Lương Minh Huy",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng gia công cơ khí",
+    "pin_hash": "$2b$08$058RsmvZjTMVPbqIGgeBQOYoxZvquvhnHMG0aTuU1Vd66uPvbo56W"
+  },
+  {
+    "employee_no": "25001",
+    "full_name": "Lê Văn Huyến",
+    "unit_code": "XSC",
+    "job_title": "NV kế hoạch bảo trì ngăn ngừa điện",
+    "pin_hash": "$2b$08$NXR9NUJdQuEVu0IS2let8uSaYGfTvCTo1V0cV56IV/m1G49cD9/pG"
+  },
+  {
+    "employee_no": "06269",
+    "full_name": "Trần Thành Khiêm",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$K7b9etV.RvGIWxNpWEp73u7aiKtKJL/eWcscBCgMABFFCPOpSTKZe"
+  },
+  {
+    "employee_no": "12005",
+    "full_name": "Phan Văn Khoa",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$LTAdFoeLlJPzC//MRBn9cuNdohcmfMVzskChFc8D3tZXYIFZwzWDm"
+  },
+  {
+    "employee_no": "10005",
+    "full_name": "Đinh Văn Khoa",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$6xekyp33yzepyxtgSBJ2zOupA3NkT50D1VBwBBprv8DUej27uiHBm"
+  },
+  {
+    "employee_no": "22159",
+    "full_name": "Đoàn Trung Kiên",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí chuẩn bị liệu",
+    "pin_hash": "$2b$08$csy.HLPMqwFg4jOBpg0VLOwD1kDy9vm/MeAgD6G6Fn4CmD1oGE5t2"
+  },
+  {
+    "employee_no": "21086",
+    "full_name": "Nguyễn Thành Lâm",
+    "unit_code": "XSC",
+    "job_title": "TT SC CK nghiền than, bột liệu",
+    "pin_hash": "$2b$08$2/FG1S.j26fVeHR4iLAaPek7lwJWjV1w28kdrylphEUAE1WM8.6dG"
+  },
+  {
+    "employee_no": "06334",
+    "full_name": "Đoàn Thị Hương Lan",
+    "unit_code": "XSC",
+    "job_title": "Nhân viên tổng hợp",
+    "pin_hash": "$2b$08$NbYbNgaNM4mUG1IByYI6ceJz5fnvIRbKri.FrPo049x/l46LcFmoS"
+  },
+  {
+    "employee_no": "06341",
+    "full_name": "Bùi Văn Lập",
+    "unit_code": "XSC",
+    "job_title": "CN bôi trơn",
+    "pin_hash": "$2b$08$ebIDXPz5g.a386ATyNY9Kughtz5O4N7K1bWFKBtbf5tEiY9XuoN/e"
+  },
+  {
+    "employee_no": "06310",
+    "full_name": "Nguyễn Văn Lợi",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$36VJRHxUEMaMLJYcPvnVgu6mlVgEckVrQEY06O2/C3A63nUU4ZEL."
+  },
+  {
+    "employee_no": "09022",
+    "full_name": "Ngô Viết Lợi",
+    "unit_code": "XSC",
+    "job_title": "ĐC SC cơ khí lò, nghiền than, bột liệu",
+    "pin_hash": "$2b$08$nIkJ5LZIwYRENdayMq5ULOfs.cGMMYzskBj4fnWAfm4mUHOtK3aw6"
+  },
+  {
+    "employee_no": "18014",
+    "full_name": "Nguyễn Văn Long",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$pYp3vJVxrZVJyKSbVNucX.DtjAjI2FKBPdzyl8q8yROQO7V2Td6fW"
+  },
+  {
+    "employee_no": "14006",
+    "full_name": "Lưu Thành Long",
+    "unit_code": "XSC",
+    "job_title": "ĐC kế hoạch bảo trì ngăn ngừa",
+    "pin_hash": "$2b$08$HfJnUvCpYhuo2ynBPT3qbuFm9v9oPjH1DqMq3DsWTsfJg34uMRqAG"
+  },
+  {
+    "employee_no": "26008",
+    "full_name": "Vũ Thành Long",
+    "unit_code": "XSC",
+    "job_title": "NV vận hành trung tâm hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$3jkvlLoqpBQ2mPC5r.LEQ.ZyYuHPpSFLY5Mq.ubUvSkfd/YyuM2Ne"
+  },
+  {
+    "employee_no": "17006",
+    "full_name": "Hoàng Thăng Long",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa điện khu vực mỏ",
+    "pin_hash": "$2b$08$HhFEWcWachl2a07Bdt654OHi2a0g6n1pBbU3S9jqWf74PtceJ4zH6"
+  },
+  {
+    "employee_no": "06097",
+    "full_name": "Phạm Tuấn Long",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$/cEGD/2DZtMd2LKCDgyvh.X8fmDbHyWElObD4cJzuvXKS1jPfN5x6"
+  },
+  {
+    "employee_no": "13111",
+    "full_name": "Trương Công Luyến",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí nghiền than, bột liệu",
+    "pin_hash": "$2b$08$QzuItRLUjpcMe0Em4j8IQeoezxSIS/h3iMcVTyApLY6UNqPUXWFPi"
+  },
+  {
+    "employee_no": "15043",
+    "full_name": "Bùi Quang Nam",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$uVPwyk9A5pBrSyG9nnyFe.lfkAParjg3//Sber6wzyz.MJvqttice"
+  },
+  {
+    "employee_no": "13089",
+    "full_name": "Đồng Đức Nam",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$uCSlaIwGrOkmL8PO83CGOeQTcp0fgz8EuiPz8HoRnxYv58xHAnzXa"
+  },
+  {
+    "employee_no": "17063",
+    "full_name": "Vũ Văn Nam",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện thiết bị phụ trợ",
+    "pin_hash": "$2b$08$.qcUFfMNg1yOsVyY9xhC8uLLDtmBlWUsDJD5JHPdJUNPQyM3Xoy3i"
+  },
+  {
+    "employee_no": "13053",
+    "full_name": "Vũ Văn Nghĩa",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí chuẩn bị liệu",
+    "pin_hash": "$2b$08$a1GIkiWYOirNejqEmHHg/.MxRR471wnpB7aVNAmillQCiJxRMMQqi"
+  },
+  {
+    "employee_no": "08022",
+    "full_name": "Nguyễn Ngọc",
+    "unit_code": "XSC",
+    "job_title": "Đốc công SC điện động cơ, động lực",
+    "pin_hash": "$2b$08$iNv2.YkCtj.ufcL4iBFCpuYrZ10haVFKoKuAKze/biEwfuqimMEoO"
+  },
+  {
+    "employee_no": "06279",
+    "full_name": "Phạm Trọng Nguyên",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa điện ca",
+    "pin_hash": "$2b$08$lw7R0PlZ2kNcrw9PUeWmS.kvXxu/dE01mFuKfbtMibOv4Rim.VTMq"
+  },
+  {
+    "employee_no": "06103",
+    "full_name": "Trần Văn Nguyện",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện động lực",
+    "pin_hash": "$2b$08$IyGkL3U8mrITAKdoF3yzN.XCgUE7v2QJor.pbLRJ/Gd34A6od62Pi"
+  },
+  {
+    "employee_no": "18015",
+    "full_name": "Hồ Danh Nhân",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí nghiền than, bột liệu",
+    "pin_hash": "$2b$08$6eNzuBqyBTzkBsRj5Y0TL.crdDe2lluCroTYYTjs5LPbAbQ4VTHau"
+  },
+  {
+    "employee_no": "18054",
+    "full_name": "Nguyễn Văn Nhớ",
+    "unit_code": "XSC",
+    "job_title": "CN bôi trơn",
+    "pin_hash": "$2b$08$ubTPy/jRweRpGF6IOD.T3eiboSrT/ElKTlBpCRlw0fM0hteZ/055O"
+  },
+  {
+    "employee_no": "14018",
+    "full_name": "Nguyễn Ngọc Ninh",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$NiOS2Q37694fTXbyK2aMm.3pOzu1XLSEWz8fuuylvBveO1OeaADSa"
+  },
+  {
+    "employee_no": "13057",
+    "full_name": "Vũ Nam Ninh",
+    "unit_code": "XSC",
+    "job_title": "TT SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$HI.iVsmbQ4/ixSzi8QncluKGhfZMc2FlDt7bB/JLmYnD891zoFAa6"
+  },
+  {
+    "employee_no": "06336",
+    "full_name": "Nguyễn Quốc Phong",
+    "unit_code": "XSC",
+    "job_title": "CN bôi trơn",
+    "pin_hash": "$2b$08$f9YQ9EDRGr3QloO7ut9T0.wopV2VTy1jQe0.Jz4Qkij46OzSv77hS"
+  },
+  {
+    "employee_no": "06105",
+    "full_name": "Nguyễn Đỗ Xuân Phong",
+    "unit_code": "XSC",
+    "job_title": "Đốc công sửa chữa điện TBPT",
+    "pin_hash": "$2b$08$mBNwNIvzoDm5xTzt6DBq3.mewOHstgrmE0k5PaCWHrHqjcyXdxPKi"
+  },
+  {
+    "employee_no": "10002",
+    "full_name": "Đào Xuân Phóng",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$roqw7z/IVM/HFnjwGxSwJemQhHBxEmdBulD8aA/cPsKvQmAlP3RWO"
+  },
+  {
+    "employee_no": "11034",
+    "full_name": "Huỳnh Văn Phú",
+    "unit_code": "XSC",
+    "job_title": "TT sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$5hdq6rqoodriyGrveV6fUejAYPGzBJ26p9qb84UFwT384h4xEJTaO"
+  },
+  {
+    "employee_no": "06089",
+    "full_name": "Trần Tấn Phước",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí lò",
+    "pin_hash": "$2b$08$WrI/H6HVZ2MDifdEnSTxf.8mZa2BzHj.yca3j3OCUeccDJsMsPqLe"
+  },
+  {
+    "employee_no": "17039",
+    "full_name": "Hoàng Trọng Phương",
+    "unit_code": "XSC",
+    "job_title": "Đốc công gia công cơ khí",
+    "pin_hash": "$2b$08$PcPF887s3D0xeZdXV5xKae8g7zcnZZ2lk1OCNVu34GIjtjNY0tgR6"
+  },
+  {
+    "employee_no": "06343",
+    "full_name": "Đào Hồng Quân",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí",
+    "pin_hash": "$2b$08$CcOEzHSavhmTKIJD7FX2deSlus5wJEuOhAU3i/iYTx8TmJAeR.1ES"
+  },
+  {
+    "employee_no": "09083",
+    "full_name": "Chăng Thái Quyền",
+    "unit_code": "XSC",
+    "job_title": "Phó quản đốc",
+    "pin_hash": "$2b$08$8AozjdhrL6SHufIu9.4AN.9YBqT6IPwRcaE9snabRHFeHe7LmM.BS"
+  },
+  {
+    "employee_no": "06337",
+    "full_name": "Lưu Đình Quyền",
+    "unit_code": "XSC",
+    "job_title": "CN bôi trơn",
+    "pin_hash": "$2b$08$OllxBFrOAvyMF/Qc8M..E.Vj/Zir3xNvMb4sk9.WReBqi3Ryt7/6q"
+  },
+  {
+    "employee_no": "21094",
+    "full_name": "Hà Xuân Quyết",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện thiết bị phụ trợ",
+    "pin_hash": "$2b$08$eBrytkeVWesM75gIHVl/Ne4se6aioDBQQPlUjhKSHZenE1jId8792"
+  },
+  {
+    "employee_no": "18059",
+    "full_name": "Nguyễn Lý Sáng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí vô bao",
+    "pin_hash": "$2b$08$BOTiIeyN1tm.5EIoHQDX0utBCAXS4XifBMcplJbMAPLU1WPp4LHFW"
+  },
+  {
+    "employee_no": "15061",
+    "full_name": "Phạm Trường Sơn",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí chuẩn bị liệu",
+    "pin_hash": "$2b$08$4/YSZzzFMOa/1JqsZlWFNev09twhlbIBLUVgbfNFoPaTQpxercuWG"
+  },
+  {
+    "employee_no": "16006",
+    "full_name": "Mai Hoàng Sơn",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng SC điện Động lực",
+    "pin_hash": "$2b$08$LrX6TSP.kDbtg254C/Jex.ZNWc4sIACbP9RhESSAFgJZWdgYI7WRm"
+  },
+  {
+    "employee_no": "06045",
+    "full_name": "Phạm Văn Sơn",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$PIS6TKmhQYXQ39V9J5hmruHGfyIEtU7XD5rL4KMLXc.gZCeqPBJXu"
+  },
+  {
+    "employee_no": "06070",
+    "full_name": "Nguyễn Huy Sơn",
+    "unit_code": "XSC",
+    "job_title": "CN trạm điện ca",
+    "pin_hash": "$2b$08$0j7jM7/wgvmV5VjrUlk9SuVETGIR3pt4H1bzKqe1J6BMTtEezzNjG"
+  },
+  {
+    "employee_no": "06099",
+    "full_name": "Nguyễn Văn Sửu",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện khu vực mỏ ca",
+    "pin_hash": "$2b$08$V2R21VKjBH3yUZsFNr22c.eOHzX4cwrNQtmGiy2y9APudJPy8v6Vi"
+  },
+  {
+    "employee_no": "09196",
+    "full_name": "Lê Văn Sửu",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí chuẩn bị liệu",
+    "pin_hash": "$2b$08$eoCnKF2qa2jJo0fuj7ge5u1hIdZzX9jj4g72bk9gPxajN5F5S5Hkm"
+  },
+  {
+    "employee_no": "17029",
+    "full_name": "Liêu Đình Tâm",
+    "unit_code": "XSC",
+    "job_title": "NV kế hoạch BTNN cơ khí",
+    "pin_hash": "$2b$08$7NPsQPUI7a2DbZ0db.5D7.4n5QBue6VfAMT92GQKNpzcYSgpMnA/G"
+  },
+  {
+    "employee_no": "06017",
+    "full_name": "Văn Tân",
+    "unit_code": "XSC",
+    "job_title": "TT sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$XGPA5q8zZ8cAjvVIU/ZQdOaC3Ilkt.T5tETIPD32M2xvMD9RJpf/6"
+  },
+  {
+    "employee_no": "06092",
+    "full_name": "Nguyễn Hoàng Tân",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối",
+    "pin_hash": "$2b$08$XY7dNZ1wYnE82dWY47uRKOrwjdip06ArVV7cNUaxuGt7sgPSdeg3u"
+  },
+  {
+    "employee_no": "06047",
+    "full_name": "Nguyễn Trọng Tân",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí",
+    "pin_hash": "$2b$08$h91Q9smh2dEvWwcrwOejRer9oEYDAypbOke.7M1FDK7V3kKgizHmO"
+  },
+  {
+    "employee_no": "17065",
+    "full_name": "Nguyễn Xuân Tấn",
+    "unit_code": "XSC",
+    "job_title": "CN gia công cơ khí",
+    "pin_hash": "$2b$08$Li7TdhNjA7.WQ.T/YbpO0OQ1Bnjus6Dmn5NzGu62PEuR50uEvLYN2"
+  },
+  {
+    "employee_no": "10092",
+    "full_name": "Chu Văn Tấp",
+    "unit_code": "XSC",
+    "job_title": "CN gia công cơ khí",
+    "pin_hash": "$2b$08$nQfVf6ezJ9.f1xXt148/0.TzsEpoDRyp.G8r/63AXv.FDMG/KvGOW"
+  },
+  {
+    "employee_no": "23105",
+    "full_name": "Đào Ngọc Thạch",
+    "unit_code": "XSC",
+    "job_title": "CN gia công cơ khí",
+    "pin_hash": "$2b$08$e5/I9iFBp5hSulMwR158luUVr3o.sTlwZwhCJlPV2fgRbi2stkyDa"
+  },
+  {
+    "employee_no": "13052",
+    "full_name": "Phạm Xuân Thạch",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí vô bao",
+    "pin_hash": "$2b$08$xlvW1mr4AdSY.1ol0G9IH..qHt8XvKEgW1Vio/hrT9xOrV1nPM8pq"
+  },
+  {
+    "employee_no": "06257",
+    "full_name": "Nguyễn Văn Thái",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí vô bao",
+    "pin_hash": "$2b$08$Qsj86SXdoeMAbKcbe1.LC.FzUXtKhXFVdHdRUeEn7fr2piZsQmimy"
+  },
+  {
+    "employee_no": "06106",
+    "full_name": "Đặng Văn Thận",
+    "unit_code": "XSC",
+    "job_title": "TT SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$KFEYxBdTuEq/tJsdLPCUzO0abL6ch./6ETNiu/lpxXcKJjTZWiCA6"
+  },
+  {
+    "employee_no": "06249",
+    "full_name": "Võ Minh Thắng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện ca",
+    "pin_hash": "$2b$08$bqFid3G.5dIQlgWSTdYqF.yCsj1c4PGHbQlCY.CQdvcLUdU0YcVeG"
+  },
+  {
+    "employee_no": "09194",
+    "full_name": "Trần Văn Thắng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$GkOE.PyaVi7tePTcCM0ase8j9jZu53txhXdJRewZqEU2SHLJOCvnK"
+  },
+  {
+    "employee_no": "10109",
+    "full_name": "Huỳnh Quốc Thanh",
+    "unit_code": "XSC",
+    "job_title": "Quản đốc",
+    "pin_hash": "$2b$08$EXEDWR97lhZg7o2Vs0YNT.eoFcDDAHQ4e6bBe4Z/FFXeczw4XmQcO"
+  },
+  {
+    "employee_no": "06093",
+    "full_name": "Lê Hồng Thanh",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$8Hyq/NfL3s4HElc4gLYiSO6TjVXTJd1wl4mc1NMxzcd7rNAYxcWDa"
+  },
+  {
+    "employee_no": "13086",
+    "full_name": "Mai Chí Thanh",
+    "unit_code": "XSC",
+    "job_title": "CN bôi trơn",
+    "pin_hash": "$2b$08$Qh7M2oBuQI/vuCu7MTIByOMpXCBXs99AWxWhjCBtzTSNQN.1hqElK"
+  },
+  {
+    "employee_no": "11075",
+    "full_name": "Lưu Hải Thanh",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa điện ca",
+    "pin_hash": "$2b$08$oqoCkYoVlWjMAyz.d1yrpOHfvegMJWKMu6uRXcVasLOdQqo/PvReO"
+  },
+  {
+    "employee_no": "13099",
+    "full_name": "Hồ Văn Thành",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí nghiền xi măng",
+    "pin_hash": "$2b$08$/EXk7CF9acW.XR4ACpEItOoSvOjh0jkA1/l7DMc.fb9C9g1uowbse"
+  },
+  {
+    "employee_no": "22158",
+    "full_name": "Phạm Văn Thành",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$1Vs29lfnVKxsRd39ik/8z.zIq733VjttI/PGCJY12gZeCn67zhLJu"
+  },
+  {
+    "employee_no": "13055",
+    "full_name": "Trần Quốc Thiện",
+    "unit_code": "XSC",
+    "job_title": "NV kỹ thuật sửa chữa cơ khí",
+    "pin_hash": "$2b$08$iOg0bXSbCf7AUu5s6lob1ubnS5WsYTMHLwPY3WuSfLX6Yq6EFtQMa"
+  },
+  {
+    "employee_no": "14029",
+    "full_name": "Trần Quang Thịnh",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí thiết bị phụ trợ",
+    "pin_hash": "$2b$08$WBCO2gcgSFhOtBz.H2JH4u6ONuWOoWYZ8FRH1S9Ov8OKREzEjty6O"
+  },
+  {
+    "employee_no": "06058",
+    "full_name": "Trần Đức Thọ",
+    "unit_code": "XSC",
+    "job_title": "Đốc công SC cơ khí cối, chuẩn bị liệu",
+    "pin_hash": "$2b$08$e4U5koIEJaa0Nr5MwqS4hO0Ch9SoecBqj.M/kds1hZqb7JtEaLdWu"
+  },
+  {
+    "employee_no": "08063",
+    "full_name": "Lê Phong Thu",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí lò",
+    "pin_hash": "$2b$08$znuUnqJ78o7/Eop/AE.6x.J5RyKn7Tcc.sQjdiy8hJcNjYHOLxozO"
+  },
+  {
+    "employee_no": "06313",
+    "full_name": "Đỗ Minh Thuấn",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$tlngZpbiwYPSD7r7ebd4repGScXDj5x5gg10vQq1AX5HUMdCs8u9u"
+  },
+  {
+    "employee_no": "09191",
+    "full_name": "Trần Tiến Thuần",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$qZutYTwg.GkUbA9sXzUVUeHLkVJ6hTcGIyvcSu7BIh4guEgmSp4mC"
+  },
+  {
+    "employee_no": "20063",
+    "full_name": "Bùi Đức Tiến",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí vô bao",
+    "pin_hash": "$2b$08$benky6hYmA1PhmaNfr.3WOmTx0YuJxuXGX33QnlUer8FyfE5YHhEq"
+  },
+  {
+    "employee_no": "13054",
+    "full_name": "Nguyễn Minh Tiến",
+    "unit_code": "XSC",
+    "job_title": "NV kế hoạch bảo trì ngăn ngừa cơ khí",
+    "pin_hash": "$2b$08$uy6sNjgWk4cGlCrHzZBdduPX1feHJg5PGWkMvsaPHqq/D8Z/W2Md6"
+  },
+  {
+    "employee_no": "06259",
+    "full_name": "Nguyễn Trọng Tiến",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện PLC, đo lường, điều khiển",
+    "pin_hash": "$2b$08$kCUdhfaQwuS9MakTjru0c.uXk26qSJhom0H2wYKmUta4pyd2iBx7W"
+  },
+  {
+    "employee_no": "06258",
+    "full_name": "Nguyễn Văn Tình",
+    "unit_code": "XSC",
+    "job_title": "CN SC điện động lực",
+    "pin_hash": "$2b$08$6BuEsxFJxovup7vBORlgye0FIiOsa1adMIYUhbqoRUwUa2HV784M6"
+  },
+  {
+    "employee_no": "06300",
+    "full_name": "Dương Thanh Trúc",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí TBPT",
+    "pin_hash": "$2b$08$KYGHZFuAREXMbwY1CnqvQ.piz1HGxiDw5MLWG2acA3JpbgZJNA23S"
+  },
+  {
+    "employee_no": "18012",
+    "full_name": "Hoàng Mạnh Trực",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện động lực",
+    "pin_hash": "$2b$08$hl.8ByfkzOxe1GwlmRs2LefZD/86IAY8jOmzGdesyl3ovReBb8WXW"
+  },
+  {
+    "employee_no": "21099",
+    "full_name": "Nguyễn Ngọc Trung",
+    "unit_code": "XSC",
+    "job_title": "ĐC SC cơ khí cối, chuẩn bị liệu",
+    "pin_hash": "$2b$08$.1DvriV2MnFLtknKv238bOk2UynWH0aR3CqEHFO5agg5SHrtGNSDa"
+  },
+  {
+    "employee_no": "10004",
+    "full_name": "Lê Văn Trường",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí lò",
+    "pin_hash": "$2b$08$xZWLx2p0iC5c9O6PCEU0e.WCaCEZEwdJKRoKMq1SaJkTutw2JjytS"
+  },
+  {
+    "employee_no": "26004",
+    "full_name": "Phạm Đình Trường",
+    "unit_code": "XSC",
+    "job_title": "CN vận hành thiết bị hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$FzC2sEiOWqi1z2VAXCXpYu8359q2tYrxBHgUU6iMEocpOTYW7B3Bu"
+  },
+  {
+    "employee_no": "06088",
+    "full_name": "Lâm Hồng Tú",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$aJrelYNtWd4EsN9hVFO2SeiJh42jehJ3xPrPsOYUrjYIQU2KxV5/e"
+  },
+  {
+    "employee_no": "13096",
+    "full_name": "Đinh Văn Tú",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$OZSz117fgnjkdljRzVDTI.io7kbByhoygPxGL4sUYLnnm9r8r/ZDq"
+  },
+  {
+    "employee_no": "26003",
+    "full_name": "Phan Thành Tú",
+    "unit_code": "XSC",
+    "job_title": "CN vận hành thiết bị hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$IpOaEUztSsmweZUYsQlmbutTJGod5CXq4j15KzHAMF.HkPa8c7b/W"
+  },
+  {
+    "employee_no": "06342",
+    "full_name": "Nguyễn Đăng Tứ",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$m0CEuU3bSgAGSM9XkD4Gz.2uqgzVL81UbEGgYOvnx0xlYAcF8bxAO"
+  },
+  {
+    "employee_no": "06319",
+    "full_name": "Đặng Văn Tuấn",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$Q/Ba4xya9eYf.13cdhqdeu2.HG..g518hPt90rsYBzAtBuKZI68DC"
+  },
+  {
+    "employee_no": "17067",
+    "full_name": "Đoàn Quốc Tuấn",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí cối ca",
+    "pin_hash": "$2b$08$dRC7V40wk4ZuFm2je/Dnd.C6NbUmzsnqMLiiQogGV9B9FHDHbAryu"
+  },
+  {
+    "employee_no": "13120",
+    "full_name": "Trần Minh Tuấn",
+    "unit_code": "XSC",
+    "job_title": "CN hàn điện, hàn hơi",
+    "pin_hash": "$2b$08$JkfGtXRquNColW.fOC7sNOP9fZRgWC0ztjGkGr.Tf1Hjtev.5Nqzi"
+  },
+  {
+    "employee_no": "06271",
+    "full_name": "Lê Đình Tuấn",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện khu vực mỏ ca",
+    "pin_hash": "$2b$08$VA7w3LleqDfHELG3hzF98O/a.MjX0f4SA62Pw0UqME0vbOLEVyjZi"
+  },
+  {
+    "employee_no": "06276",
+    "full_name": "Nguyễn Anh Tuấn",
+    "unit_code": "XSC",
+    "job_title": "TT sửa chữa điện ca",
+    "pin_hash": "$2b$08$sKBD2Q7O/YhtitH28kysku2RXislcw.djwown0MPo5ZaUCZnExJ9G"
+  },
+  {
+    "employee_no": "13098",
+    "full_name": "Đinh Văn Tuấn",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$TfXj2D9k8xa16CdLIpKfB.kVZk7TFepeNiFnFu/C.YFP586sfd/VS"
+  },
+  {
+    "employee_no": "06091",
+    "full_name": "Đinh Xuân Tuấn",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí",
+    "pin_hash": "$2b$08$6YVvWiMLj1mmSxnxEYMTjuEoPCNqhJqDHyPwIfr6N.KVdBCiiL7he"
+  },
+  {
+    "employee_no": "26002",
+    "full_name": "Trần Minh Tuấn",
+    "unit_code": "XSC",
+    "job_title": "CN vận hành thiết bị hệ thống nhiệt khí thải",
+    "pin_hash": "$2b$08$NCYClz8bjvbyyaE/jDUm2OesPFPOv98MWV93EalSJv68EmYYjPSW6"
+  },
+  {
+    "employee_no": "10091",
+    "full_name": "Nguyễn Thanh Tùng",
+    "unit_code": "XSC",
+    "job_title": "CN gia công cơ khí",
+    "pin_hash": "$2b$08$Iy5w8cuLAwT/GzgCa4TMw.8lgDZLA5FYqR208LxU5SM0UwirYqUw."
+  },
+  {
+    "employee_no": "09110",
+    "full_name": "Vũ Văn Tùng",
+    "unit_code": "XSC",
+    "job_title": "CN SC cơ khí thiết bị phụ trợ",
+    "pin_hash": "$2b$08$f81zfREYTYvXpCxg3Rh0aeK4.RCqLe7SxW4kW8Tub7eGdV7A2fvIe"
+  },
+  {
+    "employee_no": "06076",
+    "full_name": "Đoàn Dương Tùng",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$yGK0TFJxdXaH2nobhYMQCuKLo6NwP2xy22BOuI6wPZ7JUIx8kNh3y"
+  },
+  {
+    "employee_no": "06260",
+    "full_name": "Nguyễn Kim Tuyến",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện động lực",
+    "pin_hash": "$2b$08$dgUs7z8y.x81ngoQITanuO3WB6iCmrqY8.7PwueohCq4XiI3RoMDy"
+  },
+  {
+    "employee_no": "11054",
+    "full_name": "Trần Đình Tý",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí ca",
+    "pin_hash": "$2b$08$7DsQGQYYXfM4bWwxFpUqVOzFe.3ZbwqOmDkxGXMPw5YQrVaJZ2lJO"
+  },
+  {
+    "employee_no": "10099",
+    "full_name": "Lê Hoàng Việt",
+    "unit_code": "XSC",
+    "job_title": "Đốc công sửa chữa cơ khí xi măng",
+    "pin_hash": "$2b$08$W1TN9Z4KeRD7lbC4FdJ8S.ESCGBT48DvGHcBL7RzHu/jv2SBH7C3m"
+  },
+  {
+    "employee_no": "18052",
+    "full_name": "Nguyễn Phúc Vinh",
+    "unit_code": "XSC",
+    "job_title": "CN sửa chữa điện khu vực mỏ",
+    "pin_hash": "$2b$08$VCzd951JmIk9jC3wUuZaguMOeFbFOeQ1A62t8yeRn0nePVS0WjUwq"
+  },
+  {
+    "employee_no": "06263",
+    "full_name": "Nguyễn Ngọc Vinh",
+    "unit_code": "XSC",
+    "job_title": "CN trạm điện ca",
+    "pin_hash": "$2b$08$I1LqEgq71EKRKYThkJiNeOfTMHLRcg/2/oZyJLfemEYipeT2weEgO"
+  },
+  {
+    "employee_no": "23101",
+    "full_name": "Nguyễn Tuấn Vũ",
+    "unit_code": "XSC",
+    "job_title": "Tổ trưởng sửa chữa cơ khí cối",
+    "pin_hash": "$2b$08$.smkiETJ6mv1r7wcsD6Ug.PF1r7irrVzDB83OXuBIZ.1B9D7dlmia"
+  }
+]
