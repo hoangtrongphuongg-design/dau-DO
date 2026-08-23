@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Eye, EyeOff, LockKeyhole, LogIn, UserRound } from "lucide-react";
+import { ActionModal } from "@/components/ui/action-modal";
 
 export function LoginForm() {
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [modal, setModal] = useState<{open:boolean; tone:"success"|"error"; title:string; description:string}>({
+    open:false, tone:"error", title:"", description:"",
+  });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setError("");
     setLoading(true);
 
     try {
@@ -25,36 +27,75 @@ export function LoginForm() {
       });
 
       const contentType = res.headers.get("content-type") || "";
-      const data = contentType.includes("application/json")
-        ? await res.json().catch(() => ({}))
-        : {};
+      const data = contentType.includes("application/json") ? await res.json().catch(() => ({})) : {};
 
       if (!res.ok) {
-        setError(data.error || `Đăng nhập không thành công (HTTP ${res.status})`);
+        setModal({
+          open:true,
+          tone:"error",
+          title:"Đăng nhập không thành công",
+          description:data.error || `Không thể đăng nhập (HTTP ${res.status}).`,
+        });
         return;
       }
 
-      window.location.assign("/dashboard");
+      setModal({
+        open:true,
+        tone:"success",
+        title:"Đăng nhập thành công",
+        description:"Phiên quản trị đã được xác thực. Bấm tiếp tục để vào trang tổng quan.",
+      });
     } catch (err) {
       console.error("[login-form]", err);
-      setError("Không kết nối được máy chủ. Vui lòng thử lại.");
+      setModal({
+        open:true,
+        tone:"error",
+        title:"Không kết nối được máy chủ",
+        description:"Vui lòng kiểm tra kết nối mạng và thử lại.",
+      });
     } finally {
       setLoading(false);
     }
   }
 
+  const loginSucceeded = modal.open && modal.tone === "success";
+
   return (
-    <form onSubmit={submit} style={{ display: "grid", gap: 14, marginTop: 20 }}>
-      <div>
-        <label className="label">Tài khoản</label>
-        <Input name="username" autoComplete="username" required />
-      </div>
-      <div>
-        <label className="label">Mật khẩu</label>
-        <Input name="password" type="password" autoComplete="current-password" required />
-      </div>
-      {error && <div className="alert alert-error">{error}</div>}
-      <Button disabled={loading}>{loading ? "Đang kiểm tra..." : "Đăng nhập"}</Button>
-    </form>
+    <>
+      <form onSubmit={submit} style={{ display:"grid", gap:15 }}>
+        <div>
+          <label className="label">Tài khoản</label>
+          <div className="login-field">
+            <UserRound className="login-field-icon" size={20} />
+            <input className="input" name="username" autoComplete="username" placeholder="Nhập tài khoản" required autoFocus />
+          </div>
+        </div>
+        <div>
+          <label className="label">Mật khẩu</label>
+          <div className="login-field">
+            <LockKeyhole className="login-field-icon" size={20} />
+            <input className="input" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Nhập mật khẩu" required style={{paddingRight:48}} />
+            <button className="password-toggle" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}>
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
+        </div>
+        <button className="btn btn-primary login-button" disabled={loading}>
+          <LogIn size={20} /> {loading ? "Đang kiểm tra..." : "Đăng nhập"}
+        </button>
+      </form>
+
+      <ActionModal
+        open={modal.open}
+        tone={modal.tone}
+        title={modal.title}
+        description={modal.description}
+        onClose={() => {
+          if (loginSucceeded) window.location.assign("/dashboard");
+          else setModal(m => ({...m, open:false}));
+        }}
+        closeLabel={loginSucceeded ? "Vào trang quản trị" : "Đóng"}
+      />
+    </>
   );
 }

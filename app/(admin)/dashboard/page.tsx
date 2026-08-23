@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Car, Droplet, FileSpreadsheet, KeyRound, ReceiptText, Users } from "lucide-react";
 import { sql } from "@/lib/db";
 import { numberVi } from "@/lib/utils";
 import { formatDateTime } from "@/lib/time";
@@ -10,7 +11,8 @@ export default async function DashboardPage() {
         COALESCE(sum(effective_liters) FILTER (WHERE (occurred_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date = (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date),0) AS today_liters,
         COALESCE(sum(effective_liters) FILTER (WHERE date_trunc('month', occurred_at AT TIME ZONE 'Asia/Ho_Chi_Minh') = date_trunc('month', now() AT TIME ZONE 'Asia/Ho_Chi_Minh')),0) AS month_liters,
         count(*) FILTER (WHERE date_trunc('month', occurred_at AT TIME ZONE 'Asia/Ho_Chi_Minh') = date_trunc('month', now() AT TIME ZONE 'Asia/Ho_Chi_Minh')) AS month_transactions,
-        count(DISTINCT receiver_employee_id) FILTER (WHERE date_trunc('month', occurred_at AT TIME ZONE 'Asia/Ho_Chi_Minh') = date_trunc('month', now() AT TIME ZONE 'Asia/Ho_Chi_Minh')) AS month_people
+        (SELECT count(*) FROM employees WHERE active=true) AS active_employees,
+        (SELECT count(*) FROM fuel_consumers WHERE active=true) AS active_consumers
       FROM fuel_transactions_effective
     `,
     sql`
@@ -32,24 +34,48 @@ export default async function DashboardPage() {
       LIMIT 8
     `
   ]);
+
   const m = metrics[0] || {};
   const max = Math.max(...breakdown.map(r=>Number(r.liters)), 1);
+
   return <>
-    <h1 className="page-title">Tổng quan</h1><div className="page-subtitle">Theo dõi lượng dầu XSC nhận từ bồn dầu Xưởng Clinker và sử dụng ngay.</div>
-    <div className="grid-cards">
-      <div className="stat"><div className="stat-label">Hôm nay</div><div className="stat-value">{numberVi(m.today_liters)} L</div></div>
-      <div className="stat"><div className="stat-label">Tháng này</div><div className="stat-value">{numberVi(m.month_liters)} L</div></div>
-      <div className="stat"><div className="stat-label">Lượt nhận tháng</div><div className="stat-value">{numberVi(m.month_transactions)}</div></div>
-      <div className="stat"><div className="stat-label">CBCNV nhận dầu tháng</div><div className="stat-value">{numberVi(m.month_people)}</div></div>
+    <div className="page-head">
+      <h1 className="page-title">Tổng quan</h1>
+      <div className="page-subtitle">Theo dõi lượng dầu XSC nhận từ bồn dầu Xưởng Clinker và sử dụng ngay cho xe, thiết bị và mục đích công việc.</div>
     </div>
+
+    <div className="quick-actions">
+      <Link href="/transactions" className="quick-link"><span className="quick-icon"><ReceiptText size={20}/></span><span>Lịch sử giao dịch</span></Link>
+      <Link href="/consumers" className="quick-link"><span className="quick-icon"><Car size={20}/></span><span>Thiết bị & QR</span></Link>
+      <Link href="/authorizations" className="quick-link"><span className="quick-icon"><KeyRound size={20}/></span><span>Phân quyền XSC</span></Link>
+      <Link href="/reports" className="quick-link"><span className="quick-icon"><FileSpreadsheet size={20}/></span><span>Xuất báo cáo</span></Link>
+    </div>
+
+    <div className="grid-cards">
+      <div className="stat"><div className="stat-icon"><Droplet size={22}/></div><div><div className="stat-label">Lượng dầu hôm nay</div><div className="stat-value">{numberVi(m.today_liters)} L</div></div></div>
+      <div className="stat"><div className="stat-icon"><ReceiptText size={22}/></div><div><div className="stat-label">Giao dịch trong tháng</div><div className="stat-value">{numberVi(m.month_transactions)}</div></div></div>
+      <div className="stat"><div className="stat-icon"><Users size={22}/></div><div><div className="stat-label">CBCNV đang hoạt động</div><div className="stat-value">{numberVi(m.active_employees)}</div></div></div>
+      <div className="stat"><div className="stat-icon"><QrCodeIcon/></div><div><div className="stat-label">Đối tượng nhận dầu</div><div className="stat-value">{numberVi(m.active_consumers)}</div></div></div>
+    </div>
+
     <div className="spacer" />
-    <section className="card"><div className="card-header"><strong>Lượng dầu nhận theo đối tượng - tháng hiện tại</strong></div><div className="card-body">
-      {breakdown.map(r=><div className="bar-row" key={String(r.name)}><div>{String(r.name)}</div><div className="bar-track"><div className="bar-fill" style={{ width:`${Math.max(0,Number(r.liters))/max*100}%` }} /></div><strong style={{ textAlign:"right" }}>{numberVi(r.liters)} L</strong></div>)}
-    </div></section>
-    <div className="spacer" />
-    <section className="card"><div className="card-header" style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}><strong>Giao dịch gần nhất</strong><Link href="/transactions" className="btn btn-secondary">Xem tất cả</Link></div><div className="table-wrap"><table><thead><tr><th>Thời gian</th><th>CBCNV</th><th>Đơn vị gốc</th><th>Đối tượng</th><th>Số lít</th><th>Trạng thái</th></tr></thead><tbody>
-      {recent.map(r=><tr key={String(r.id)}><td>{formatDateTime(String(r.occurred_at))}</td><td>{String(r.employee_no)} - {String(r.full_name)}</td><td>{String(r.home_unit)}</td><td>{String(r.consumer_name)}</td><td><strong>{numberVi(r.effective_liters)} L</strong></td><td>{String(r.effective_status)==="void"?<span className="badge badge-danger">Đã hủy</span>:String(r.effective_status)==="correct"?<span className="badge badge-warn">Đã điều chỉnh</span>:<span className="badge badge-ok">Hợp lệ</span>}</td></tr>)}
-      {!recent.length && <tr><td colSpan={6} style={{ textAlign:"center", color:"#667085" }}>Chưa có giao dịch.</td></tr>}
-    </tbody></table></div></section>
+    <div className="dashboard-grid">
+      <section className="card">
+        <div className="card-header"><strong>Lượng dầu theo đối tượng · Tháng hiện tại</strong><div style={{fontSize:12,color:"#718095",marginTop:4}}>Tổng tháng: {numberVi(m.month_liters)} L</div></div>
+        <div className="card-body">
+          {breakdown.map(r=><div className="bar-row" key={String(r.name)}><div>{String(r.name)}</div><div className="bar-track"><div className="bar-fill" style={{width:`${Math.max(0,Number(r.liters))/max*100}%`}}/></div><strong style={{textAlign:"right",color:"#17466f"}}>{numberVi(r.liters)} L</strong></div>)}
+        </div>
+      </section>
+
+      <section className="card">
+        <div className="card-header" style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong>Giao dịch gần nhất</strong><Link href="/transactions" className="btn btn-secondary">Xem tất cả</Link></div>
+        <div className="table-wrap"><table><thead><tr><th>Thời gian</th><th>Đối tượng</th><th>Người nhận</th><th>Số lít</th></tr></thead><tbody>
+          {recent.map(r=><tr key={String(r.id)}><td>{formatDateTime(String(r.occurred_at))}</td><td>{String(r.consumer_name)}</td><td><strong>{String(r.full_name)}</strong><br/><span style={{fontSize:11,color:"#718095"}}>{String(r.home_unit)} · {String(r.employee_no)}</span></td><td><strong>{numberVi(r.effective_liters)} L</strong></td></tr>)}
+          {!recent.length&&<tr><td colSpan={4} style={{textAlign:"center",color:"#718095"}}>Chưa có giao dịch.</td></tr>}
+        </tbody></table></div>
+      </section>
+    </div>
   </>;
 }
+
+function QrCodeIcon(){return <span style={{fontSize:21,fontWeight:900,lineHeight:1}}>QR</span>}

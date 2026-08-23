@@ -1,2 +1,13 @@
-import {sql} from "@/lib/db";
-export default async function Page(){const consumers=await sql`SELECT id,name FROM fuel_consumers WHERE active=true ORDER BY name`;return <><h1 className="page-title">Báo cáo / Excel</h1><div className="page-subtitle">Xuất lịch sử giao nhận dầu theo thời gian và đối tượng. Số lít xuất Excel là số liệu hiệu lực sau điều chỉnh.</div><div className="spacer"/><form className="card card-body" action="/api/admin/reports/export" method="get"><div className="form-grid"><div><label className="label">Từ ngày</label><input className="input" type="date" name="from"/></div><div><label className="label">Đến ngày</label><input className="input" type="date" name="to"/></div><div><label className="label">Đối tượng</label><select className="select" name="consumer"><option value="">Tất cả</option>{consumers.map(c=><option key={String(c.id)} value={String(c.id)}>{String(c.name)}</option>)}</select></div><div><label className="label">Đơn vị gốc CBCNV</label><input className="input" name="unit" placeholder="Ví dụ: XSC"/></div></div><div className="spacer"/><button className="btn btn-primary" type="submit">Xuất Excel</button></form><div className="spacer"/><div className="card card-body"><strong>Nội dung file Excel</strong><p style={{color:'#667085',marginBottom:0}}>Thời gian, nguồn dầu, số danh bộ, họ tên, đơn vị gốc, đối tượng sử dụng, đơn vị chủ quản, khu vực, số lít gốc, số lít hiệu lực, trạng thái, ghi chú và lý do điều chỉnh gần nhất.</p></div></>}
+import { FileSpreadsheet } from "lucide-react";
+import { sql } from "@/lib/db";
+import { ReportExportForm } from "@/components/report-export-form";
+
+export default async function Page(){
+  const consumers=await sql`SELECT id,name FROM fuel_consumers WHERE active=true ORDER BY name`;
+  return <>
+    <div className="page-head"><h1 className="page-title">Báo cáo / Excel</h1><div className="page-subtitle">Xuất lịch sử nhận dầu theo thời gian, đối tượng và đơn vị gốc CBCNV. Số lít trong Excel là số liệu hiệu lực sau điều chỉnh.</div></div>
+    <ReportExportForm consumers={consumers.map(c=>({id:String(c.id),name:String(c.name)}))}/>
+    <div className="spacer"/>
+    <div className="card card-body"><div style={{display:"flex",gap:11,alignItems:"flex-start"}}><span className="quick-icon"><FileSpreadsheet size={20}/></span><div><strong>Nội dung file Excel</strong><p style={{color:'#718095',marginBottom:0,lineHeight:1.55}}>Thời gian, nguồn dầu, số danh bộ, họ tên, đơn vị gốc, đối tượng sử dụng, đơn vị chủ quản, khu vực, số lít gốc, số lít hiệu lực, trạng thái, ghi chú và lý do điều chỉnh gần nhất.</p></div></div></div>
+  </>;
+}

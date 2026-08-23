@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { CheckCircle2, Fuel } from "lucide-react";
 import { sql } from "@/lib/db";
 import { FuelEntryForm } from "@/components/fuel-entry-form";
 
@@ -13,14 +14,42 @@ export default async function FuelQrPage({ params }: { params: Promise<{ token:s
   `;
   const c = rows[0];
   if (!c) notFound();
-  return <main className="qr-page"><div className="qr-shell">
-    <div className="qr-hero">
-      <div style={{ fontSize:12, opacity:.8, fontWeight:700 }}>GHI NHẬN LÃNH DẦU</div>
-      <h1 style={{ margin:"8px 0 4px", fontSize:25 }}>{String(c.name)}</h1>
-      <div style={{ opacity:.85, fontSize:14 }}>Đơn vị: {String(c.owner_unit_code)} · {String(c.location || "")}</div>
-    </div>
-    <div className="qr-card">
-      <FuelEntryForm token={token} requiresWorkArea={Boolean(c.requires_work_area)} consumerName={String(c.name)} />
-    </div>
-  </div></main>;
+
+  return (
+    <main className="qr-page">
+      <div className="qr-shell">
+        <div className="qr-hero">
+          <div className="qr-brand-row">
+            <img className="qr-brand-logo" src="/brand-lion.png" alt="Biểu trưng Nhà máy Xi măng Bình Phước" />
+            <div>
+              <div className="qr-brand-title">DẦU XSC</div>
+              <div className="qr-brand-subtitle">Nhận dầu theo QR · Xưởng Sửa chữa</div>
+            </div>
+          </div>
+        </div>
+
+        <section className="qr-consumer-card">
+          <div className="qr-consumer-icon"><Fuel size={28}/></div>
+          <div style={{minWidth:0,flex:1}}>
+            <h1 className="qr-consumer-name">{String(c.name)}</h1>
+            <div className="qr-consumer-meta">QR đã xác định đối tượng nhận dầu · {String(c.owner_unit_code)}{c.location ? ` · ${String(c.location)}` : ""}</div>
+          </div>
+          <CheckCircle2 size={25} color="#16864a" />
+        </section>
+
+        <section className="qr-card">
+          <FuelEntryForm token={token} requiresWorkArea={Boolean(c.requires_work_area)} consumerName={String(c.name)} />
+        </section>
+
+        <div className="qr-helper">
+          <ShieldCheckIcon />
+          <div><strong>Tối ưu cho quét QR và nhập liệu nhanh</strong>Nhập đủ 5 số danh bộ, hệ thống tự hiện họ tên; sau đó nhập PIN và số lít để xác nhận.</div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function ShieldCheckIcon(){
+  return <div style={{width:34,height:34,borderRadius:10,background:"#d8e9f6",display:"grid",placeItems:"center",color:"#00498f",flex:"0 0 34px"}}><CheckCircle2 size={20}/></div>;
 }
