@@ -11,17 +11,26 @@ function currentMonthVN(){return Number(new Intl.DateTimeFormat("en-US",{timeZon
 function money(v:number|string){return `${new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2}).format(Number(v||0))} đ`;}
 function priceVi(v:number|string){return new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2}).format(Number(v||0));}
 
-function BudgetChart({rows,budget}:{rows:Array<{month:number;cumulative:number}>;budget:number}){
-  const w=760,h=245,pad=34;
-  const max=Math.max(budget,...rows.map(r=>r.cumulative),1);
-  const x=(i:number)=>pad+i*(w-pad*2)/11;
-  const y=(v:number)=>h-pad-(v/max)*(h-pad*2);
-  const points=rows.map((r,i)=>`${x(i)},${y(r.cumulative)}`).join(" ");
-  return <div className="finance-chart-wrap"><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Biểu đồ chi phí lũy kế theo tháng">
-    {[0,.25,.5,.75,1].map((f,i)=><line key={i} x1={pad} x2={w-pad} y1={y(max*f)} y2={y(max*f)} className="chart-grid-line"/>)}
-    {budget>0&&<line x1={pad} x2={w-pad} y1={y(budget)} y2={y(budget)} className="chart-budget-line"/>}
-    <polyline points={points} className="chart-line"/>
-    {rows.map((r,i)=><g key={r.month}><circle cx={x(i)} cy={y(r.cumulative)} r="4.5" className="chart-dot"/><text x={x(i)} y={h-9} textAnchor="middle" className="chart-label">{String(r.month).padStart(2,"0")}</text></g>)}
+function MonthlyCostChart({rows}:{rows:Array<{month:number;cost:number;liters:number;price:number}>}){
+  const w=760,h=260,padLeft=52,padRight=18,padTop=20,padBottom=38;
+  const plotW=w-padLeft-padRight, plotH=h-padTop-padBottom;
+  const maxCost=Math.max(...rows.map(r=>r.cost),1);
+  const niceMax=Math.ceil(maxCost/10_000_000)*10_000_000 || 1;
+  const y=(v:number)=>padTop+plotH-(v/niceMax)*plotH;
+  const slot=plotW/12;
+  const barW=Math.min(34,slot*0.62);
+  const compact=(v:number)=>{
+    if(v>=1_000_000_000)return `${numberVi(v/1_000_000_000)} tỷ`;
+    if(v>=1_000_000)return `${numberVi(v/1_000_000)} tr`;
+    if(v>=1_000)return `${numberVi(v/1_000)} k`;
+    return numberVi(v);
+  };
+  return <div className="finance-chart-wrap"><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Biểu đồ cột chi phí sử dụng dầu theo tháng">
+    {[0,.25,.5,.75,1].map((f,i)=>{const value=niceMax*f;const yy=y(value);return <g key={i}><line x1={padLeft} x2={w-padRight} y1={yy} y2={yy} className="chart-grid-line"/><text x={padLeft-8} y={yy+4} textAnchor="end" className="chart-y-label">{compact(value)}</text></g>})}
+    {rows.map((r,i)=>{const cx=padLeft+slot*i+slot/2;const top=y(r.cost);const height=Math.max(r.cost>0?3:0,padTop+plotH-top);return <g key={r.month} className="monthly-cost-bar-group">
+      <rect x={cx-barW/2} y={r.cost>0?top:padTop+plotH} width={barW} height={height} rx="5" className="monthly-cost-bar"><title>{`Tháng ${String(r.month).padStart(2,"0")}: ${money(r.cost)} · ${numberVi(r.liters)} L · ${r.price?priceVi(r.price)+' đ/L':'Chưa có đơn giá'}`}</title></rect>
+      <text x={cx} y={h-12} textAnchor="middle" className="chart-label">{String(r.month).padStart(2,"0")}</text>
+    </g>})}
   </svg></div>;
 }
 
@@ -96,9 +105,9 @@ export default async function FinancePage({searchParams}:{searchParams:Promise<R
 
     <div className="finance-main-grid">
       <section className="card finance-chart-card">
-        <div className="finance-section-title"><div><strong>Chi phí lũy kế theo tháng</strong><span>Đường nét đứt thể hiện tổng ngân sách năm.</span></div><span>Đơn vị: đồng</span></div>
-        <BudgetChart rows={rows.map(r=>({month:r.month,cumulative:r.cumulative}))} budget={budget}/>
-        <div className="finance-chart-legend"><span><i className="legend-blue"/>Chi phí lũy kế</span><span><i className="legend-dash"/>Ngân sách năm</span></div>
+        <div className="finance-section-title"><div><strong>Chi phí sử dụng dầu theo tháng</strong><span>So sánh chi phí phát sinh từng tháng trong năm đang chọn.</span></div><span>Đơn vị: đồng</span></div>
+        <MonthlyCostChart rows={rows.map(r=>({month:r.month,cost:r.cost,liters:r.liters,price:r.price}))}/>
+        <div className="finance-chart-legend"><span><i className="legend-bar"/>Chi phí từng tháng</span></div>
       </section>
 
       <section className="card finance-budget-info">

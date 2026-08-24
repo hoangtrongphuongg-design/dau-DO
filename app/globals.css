@@ -386,6 +386,10 @@ tr:last-child td { border-bottom:0; }
 .finance-chart-wrap { padding:8px 12px 0; min-height:265px; }
 .finance-chart-wrap svg { width:100%; min-width:620px; height:auto; display:block; }
 .chart-grid-line { stroke:#e5ecf3; stroke-width:1; }.chart-budget-line { stroke:#788da4; stroke-width:1.4; stroke-dasharray:7 7; }.chart-line { fill:none; stroke:#1477db; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }.chart-dot { fill:#1477db; stroke:white; stroke-width:2; }.chart-label { font-size:11px; fill:#74859a; }
+.chart-y-label { font-size:10px; fill:#7a8ba0; }
+.monthly-cost-bar { fill:#1477db; transition:opacity .15s ease, transform .15s ease; transform-box:fill-box; transform-origin:center bottom; }
+.monthly-cost-bar-group:hover .monthly-cost-bar { opacity:.82; }
+.finance-chart-legend .legend-bar { width:16px; height:12px; border-radius:3px; background:#1477db; }
 .finance-chart-legend { display:flex; gap:18px; flex-wrap:wrap; padding:0 20px 16px; color:#5f7185; font-size:11px; }
 .finance-chart-legend span { display:inline-flex; align-items:center; gap:7px; }.finance-chart-legend i { width:24px; height:2px; background:#1477db; display:inline-block; }.finance-chart-legend .legend-dash { background:repeating-linear-gradient(90deg,#788da4 0 6px,transparent 6px 10px); }
 .finance-budget-info { padding-bottom:7px; }.finance-info-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:13px 18px; border-bottom:1px solid #edf1f5; font-size:13px; }.finance-info-row span { color:#718095; }.finance-info-row strong { color:#143f6c; text-align:right; }
