@@ -62,27 +62,28 @@ export function LoginForm() {
 
   return (
     <>
-      <form onSubmit={submit} style={{ display:"grid", gap:15 }}>
-        <div>
-          <label className="label">Tài khoản</label>
-          <div className="login-field">
-            <UserRound className="login-field-icon" size={20} />
-            <input className="input" name="username" autoComplete="username" placeholder="Nhập tài khoản" required autoFocus />
+      <form onSubmit={submit} className="lg-body">
+        <label className="lg-field">
+          <span>Tài khoản</span>
+          <div className="lg-input">
+            <UserRound className="lg-lead" size={20} />
+            <input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Nhập tài khoản" required autoFocus />
           </div>
-        </div>
-        <div>
-          <label className="label">Mật khẩu</label>
-          <div className="login-field">
-            <LockKeyhole className="login-field-icon" size={20} />
-            <input className="input" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Nhập mật khẩu" required style={{paddingRight:48}} />
-            <button className="password-toggle" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}>
+        </label>
+        <label className="lg-field">
+          <span>Mật khẩu</span>
+          <div className="lg-input">
+            <LockKeyhole className="lg-lead" size={20} />
+            <input className="has-toggle" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Nhập mật khẩu" required />
+            <button className="lg-toggle" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}>
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
           </div>
-        </div>
-        <button className="btn btn-primary login-button" disabled={loading}>
+        </label>
+        <button className="lg-submit" disabled={loading}>
           <LogIn size={20} /> {loading ? "Đang kiểm tra..." : "Đăng nhập"}
         </button>
+        <p className="lg-note">Nhập tài khoản và mật khẩu đã được cấp. Quên mật khẩu, liên hệ quản trị viên.</p>
       </form>
 
       <ActionModal
