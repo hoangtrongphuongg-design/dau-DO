@@ -2,7 +2,13 @@ import { NextResponse } from "next/server";
 import ExcelJS from "exceljs";
 import { getAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import { formatDateTime } from "@/lib/time";
+import { formatDateTimeLocalInput } from "@/lib/time";
+
+// Ngày (theo giờ VN) dạng Date UTC 00:00 để Excel hiểu là kiểu ngày thật, sort/lọc được
+function excelDate(value:unknown){
+  const [y,m,d]=formatDateTimeLocalInput(String(value)).slice(0,10).split("-").map(Number);
+  return new Date(Date.UTC(y,m-1,d));
+}
 
 function safeExcelText(value:unknown){
   const text=String(value??"");
@@ -60,7 +66,7 @@ export async function GET(req:Request){
   wb.creator="DẦU XSC";
   const ws=wb.addWorksheet("Giao dịch dầu");
   ws.columns=[
-    {header:"STT",key:"stt",width:7},{header:"Thời gian",key:"time",width:20},{header:"Nguồn dầu",key:"source",width:24},
+    {header:"STT",key:"stt",width:7},{header:"Ngày",key:"time",width:13},{header:"Nguồn dầu",key:"source",width:24},
     {header:"SDB",key:"sdb",width:10},{header:"Họ tên",key:"name",width:26},{header:"Đơn vị gốc",key:"home",width:12},
     {header:"Đối tượng sử dụng",key:"consumer",width:34},{header:"Đơn vị chủ quản",key:"owner",width:16},{header:"Khu vực",key:"area",width:16},
     {header:"Số lít gốc",key:"original",width:14},{header:"Số lít hiệu lực",key:"effective",width:16},{header:"Đơn giá (đ/L)",key:"price",width:16},
@@ -70,7 +76,7 @@ export async function GET(req:Request){
   rows.forEach((r,i)=>{
     const price=Number(r.price_per_liter||0),effective=Number(r.effective_liters||0);
     ws.addRow({
-      stt:i+1,time:formatDateTime(String(r.occurred_at)),source:safeExcelText(r.source_name),sdb:safeExcelText(r.employee_no),name:safeExcelText(r.full_name),
+      stt:i+1,time:excelDate(r.occurred_at),source:safeExcelText(r.source_name),sdb:safeExcelText(r.employee_no),name:safeExcelText(r.full_name),
       home:safeExcelText(r.home_unit),consumer:safeExcelText(r.consumer_name),owner:safeExcelText(r.owner_unit),area:safeExcelText(r.work_area||""),
       original:Number(r.liters),effective,price:price||"",cost:price?effective*price:"",entry:String(r.entry_method)==="admin_manual"?(/cập nhật lịch sử bởi admin/i.test(String(r.manual_reason||""))?"Lịch sử":"Admin bổ sung"):"Quét QR",
       status:safeExcelText(r.effective_status),note:safeExcelText(r.note||""),manualReason:safeExcelText(r.manual_reason||""),reason:safeExcelText(r.latest_adjustment_reason||"")
@@ -79,6 +85,7 @@ export async function GET(req:Request){
   ws.getRow(1).font={bold:true};
   ws.views=[{state:"frozen",ySplit:1}];
   ws.autoFilter={from:"A1",to:"R1"};
+  ws.getColumn("time").numFmt="dd/mm/yyyy";
   ws.getColumn("price").numFmt="#,##0.00";
   ws.getColumn("cost").numFmt="#,##0.00";
   const buffer=await wb.xlsx.writeBuffer();
