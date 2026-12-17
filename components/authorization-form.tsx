@@ -31,14 +31,14 @@ export function AuthorizationForm({employees}:{employees:{id:string;label:string
 
   return <>
     <form className="card card-body" onSubmit={submit}>
-      <h3 style={{marginTop:0,display:"flex",gap:9,alignItems:"center",color:"#16456f"}}><KeyRound size={20}/>Cấp quyền tạm thời cho XSC</h3>
+      <h3 className="form-card-title"><KeyRound size={20}/>Cấp quyền tạm thời cho XSC</h3>
       <div className="form-grid">
-        <div style={{gridColumn:'1/-1'}}><label className="label">CBCNV</label><select name="employee_id" className="select" required><option value="">-- Chọn CBCNV --</option>{employees.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></div>
+        <div className="form-span-2"><label className="label">CBCNV</label><select name="employee_id" className="select" required><option value="">-- Chọn CBCNV --</option>{employees.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></div>
         <div><label className="label">Từ thời điểm</label><Input name="valid_from" type="datetime-local" required/></div>
         <div><label className="label">Đến thời điểm</label><Input name="valid_to" type="datetime-local" required/></div>
-        <div style={{gridColumn:'1/-1'}}><label className="label">Ghi chú</label><Input name="note" placeholder="Ví dụ: hỗ trợ lái xe Grove trong đợt sửa chữa"/></div>
+        <div className="form-span-3"><label className="label">Ghi chú</label><Input name="note" placeholder="Ví dụ: hỗ trợ lái xe Grove trong đợt sửa chữa"/></div>
+        <div className="form-grid-actions"><button className="btn btn-primary" disabled={loading}>{loading?'Đang lưu...':'Cấp quyền'}</button></div>
       </div>
-      <div className="spacer"/><button className="btn btn-primary" disabled={loading}>{loading?'Đang lưu...':'Cấp quyền'}</button>
     </form>
     <ActionModal open={modal.open} tone={modal.tone} title={modal.title} description={modal.description} onClose={()=>{const success=modal.tone==="success";setModal(m=>({...m,open:false}));if(success)window.location.reload();}} />
   </>;
