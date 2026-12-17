@@ -485,3 +485,35 @@ tr:last-child td { border-bottom:0; }
 .tx-list-limit { padding:10px 14px; border-top:1px solid #edf1f5; background:#f8fafc; color:#718095; font-size:11px; }
 @media (max-width:900px){.tx-kpis{grid-template-columns:1fr 1fr}.tx-kpis .stat:last-child{grid-column:1/-1}}
 @media (max-width:620px){.tx-kpis{grid-template-columns:1fr 1fr;gap:10px}.tx-kpis .stat{padding:13px}.tx-kpis .stat:last-child{grid-column:1/-1}.tx-kpi-name{font-size:16px}.tx-chart-scroll{padding-left:8px;padding-right:8px}.tx-chart{height:270px}.tx-bar-track{min-height:158px}.tx-chart-foot{padding:8px 14px 13px}}
+
+/* v1.0.12 - Nhập giao dịch từ Excel */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.page-head-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.import-modal { width:min(880px,100%); max-height:min(92vh,900px); }
+.import-steps { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.import-steps li { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:14px; background:#f5f8fb; color:#3f5368; font-size:14px; line-height:1.5; }
+.import-steps li > span { flex:0 0 26px; height:26px; border-radius:50%; display:grid; place-items:center; background:#e1eefa; color:var(--brand); font-weight:900; font-size:13px; }
+.import-steps strong { color:#153559; }
+.import-drop { display:flex; gap:10px; align-items:center; min-height:56px; padding:12px 14px; border:1.5px dashed #9fbbd6; border-radius:13px; background:#fbfdff; color:#3f5368; font-size:14px; cursor:pointer; transition:border-color .16s ease, background .16s ease; }
+.import-drop:hover { border-color:#3981c5; background:#f2f8fe; }
+.import-drop.has-file { border-style:solid; border-color:#3981c5; background:#f2f8fe; }
+.import-drop strong { color:#153559; word-break:break-all; }
+input.sr-only:focus-visible + .import-drop, .import-drop:focus-within { box-shadow:0 0 0 4px rgba(0,73,143,.18); }
+.import-status { display:flex; gap:10px; align-items:center; margin-top:14px; padding:12px 14px; border-radius:12px; background:#eef6fd; color:#21466d; font-size:14px; font-weight:700; }
+.import-spinner { width:18px; height:18px; border-radius:50%; border:2.5px solid #bcd6ee; border-top-color:var(--brand); animation:importSpin .8s linear infinite; }
+@keyframes importSpin { to { transform:rotate(360deg) } }
+.import-preview { margin-top:16px; display:grid; gap:10px; }
+.import-summary { display:flex; flex-wrap:wrap; gap:8px; }
+.import-chip { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:8px 13px; border-radius:999px; border:1px solid #dae5ef; background:#fff; color:#3d5167; font-size:13px; font-weight:800; cursor:pointer; transition:background .14s ease, border-color .14s ease; }
+.import-chip b { font-weight:900; }
+.import-chip.chip-ok { color:#167447; } .import-chip.chip-error { color:#b42318; } .import-chip.chip-dup { color:#a84e00; }
+.import-chip.active { background:#e8f3fc; border-color:#3981c5; box-shadow:inset 0 0 0 1px #3981c5; }
+.import-chip:focus-visible, .import-check input:focus-visible { outline:3px solid rgba(0,96,184,.45); outline-offset:2px; }
+.import-table { max-height:340px; overflow:auto; border:1px solid #e6edf4; border-radius:12px; }
+.import-table table { font-size:13px; }
+.import-table thead th { position:sticky; top:0; background:#f5f8fb; z-index:1; }
+.import-msg { margin-top:4px; font-size:12px; line-height:1.4; color:#5d6d80; max-width:260px; }
+.import-check { display:flex; gap:9px; align-items:center; min-height:44px; font-size:14px; color:#21466d; font-weight:700; cursor:pointer; }
+.import-check input { width:18px; height:18px; accent-color:var(--brand); }
+@media (max-width:620px){.page-head-actions{width:100%}.page-head-actions .btn{flex:1 1 auto}.import-modal{padding:22px 16px 16px}.import-steps li{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.import-spinner{animation-duration:2.4s}.import-drop,.import-chip{transition:none}}

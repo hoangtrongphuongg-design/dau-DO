@@ -4,6 +4,7 @@ import { sql } from "@/lib/db";
 import { formatDateTime } from "@/lib/time";
 import { numberVi } from "@/lib/utils";
 import { ManualTransactionDialog } from "@/components/manual-transaction-dialog";
+import { ExcelImportDialog } from "@/components/excel-import-dialog";
 import { TransactionChart } from "@/components/transaction-chart";
 
 function one(v: string|string[]|undefined) { return Array.isArray(v) ? v[0] : v || ""; }
@@ -137,7 +138,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
   const chartData=fillChart(chartRaw.map(r=>({bucket:String(r.bucket),liters:Number(r.liters||0),transactions:Number(r.transactions||0)})),chartMode,from,to);
 
   return <>
-    <div className="page-head"><div style={{display:"flex",justifyContent:"space-between",gap:16,alignItems:"center",flexWrap:"wrap",position:"relative",zIndex:2}}><div><h1 className="page-title">Giao dịch dầu</h1><div className="page-subtitle">Một giao dịch đồng thời thể hiện XSC nhận dầu từ bồn Xưởng Clinker và sử dụng ngay cho đúng xe, thiết bị hoặc mục đích công việc.</div></div><ManualTransactionDialog consumers={consumers.map(c=>({id:String(c.id),name:String(c.name),requires_work_area:Boolean(c.requires_work_area)}))} employees={employees.map(e=>({employee_no:String(e.employee_no),full_name:String(e.full_name),unit_code:String(e.unit_code)}))}/></div></div>
+    <div className="page-head"><div style={{display:"flex",justifyContent:"space-between",gap:16,alignItems:"center",flexWrap:"wrap",position:"relative",zIndex:2}}><div><h1 className="page-title">Giao dịch dầu</h1><div className="page-subtitle">Một giao dịch đồng thời thể hiện XSC nhận dầu từ bồn Xưởng Clinker và sử dụng ngay cho đúng xe, thiết bị hoặc mục đích công việc.</div></div><div className="page-head-actions"><ExcelImportDialog consumers={consumers.map(c=>({id:String(c.id),name:String(c.name)}))}/><ManualTransactionDialog consumers={consumers.map(c=>({id:String(c.id),name:String(c.name),requires_work_area:Boolean(c.requires_work_area)}))} employees={employees.map(e=>({employee_no:String(e.employee_no),full_name:String(e.full_name),unit_code:String(e.unit_code)}))}/></div></div></div>
 
     <form className="card card-body" method="get"><div className="form-grid">
       <div><label className="label">Từ ngày</label><input className="input" type="date" name="from" defaultValue={from}/></div>
