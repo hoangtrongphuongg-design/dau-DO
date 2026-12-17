@@ -6,6 +6,7 @@ import { numberVi } from "@/lib/utils";
 import { ManualTransactionDialog } from "@/components/manual-transaction-dialog";
 import { ExcelImportDialog } from "@/components/excel-import-dialog";
 import { TransactionChart } from "@/components/transaction-chart";
+import { TransactionYearSelect } from "@/components/transaction-year-select";
 
 function one(v: string|string[]|undefined) { return Array.isArray(v) ? v[0] : v || ""; }
 function dateParam(v:string){return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";}
@@ -16,6 +17,8 @@ function sourceBadge(entryMethod:unknown, manualReason:unknown){
   if(isHistorical(manualReason)) return <span className="badge badge-history">Lịch sử</span>;
   return <span className="badge badge-warn">Admin bổ sung</span>;
 }
+function currentYearVN(){return Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric"}).format(new Date()));}
+function yearParam(v:string){return v==="all"?"all":/^\d{4}$/.test(v)&&Number(v)>=2000&&Number(v)<=2100?v:"";}
 function sameMonth(from:string,to:string){return Boolean(from&&to&&from.slice(0,7)===to.slice(0,7)&&from<=to);}
 function monthKey(v:string){return v.slice(0,7);}
 function dayKey(v:string){return v.slice(0,10);}
@@ -52,7 +55,14 @@ function fillChart(raw:AggRow[],mode:"day"|"month",from:string,to:string){
 
 export default async function TransactionsPage({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
   const q = await searchParams;
-  const from = dateParam(one(q.from)), to = dateParam(one(q.to)), consumer = uuidParam(one(q.consumer)), employee = one(q.employee).slice(0,120);
+  const fromParam = dateParam(one(q.from)), toParam = dateParam(one(q.to));
+  const thisYear = currentYearVN();
+  // Mặc định xem năm hiện tại. Nhập Từ ngày/Đến ngày thì lọc theo khoảng ngày; chọn "Tất cả các năm" thì bỏ giới hạn năm.
+  const yearSel = fromParam||toParam ? "" : (yearParam(one(q.year)) || String(thisYear));
+  const year = /^\d{4}$/.test(yearSel) ? Number(yearSel) : 0;
+  const from = year ? `${year}-01-01` : fromParam, to = year ? `${year}-12-31` : toParam;
+  const scopeLabel = year ? `năm ${year}` : yearSel==="all" ? "tất cả các năm" : "khoảng lọc";
+  const consumer = uuidParam(one(q.consumer)), employee = one(q.employee).slice(0,120);
   const chartMode:"day"|"month"=sameMonth(from,to)?"day":"month";
 
   const chartPromise = chartMode==="day" ? sql`
@@ -89,7 +99,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
     GROUP BY 1 ORDER BY 1
   `;
 
-  const [consumers, employees, rows, consumerStats, chartRaw] = await Promise.all([
+  const [consumers, employees, rows, consumerStats, chartRaw, yearRange] = await Promise.all([
     sql`SELECT id, name, requires_work_area FROM fuel_consumers WHERE active=true ORDER BY name`,
     sql`SELECT e.employee_no,e.full_name,u.code AS unit_code FROM employees e JOIN units u ON u.id=e.unit_id WHERE e.active=true ORDER BY e.full_name`,
     sql`
@@ -130,7 +140,11 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
       GROUP BY c.id,c.name ORDER BY liters DESC,c.name
     `,
     chartPromise,
+    sql`SELECT EXTRACT(YEAR FROM min(occurred_at AT TIME ZONE 'Asia/Ho_Chi_Minh'))::int AS min_year FROM fuel_transactions`,
   ]);
+  const minYear=Math.min(Number(yearRange[0]?.min_year||thisYear),thisYear);
+  const years:number[]=[];for(let y=thisYear;y>=minYear;y--)years.push(y);
+  if(year&&!years.includes(year))years.push(year);
 
   const transactionCount=consumerStats.reduce((s,r)=>s+Number(r.transactions||0),0);
   const total=consumerStats.reduce((s,r)=>s+Number(r.liters||0),0);
@@ -141,21 +155,22 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
     <div className="page-head"><div style={{display:"flex",justifyContent:"space-between",gap:16,alignItems:"center",flexWrap:"wrap",position:"relative",zIndex:2}}><div><h1 className="page-title">Giao dịch dầu</h1><div className="page-subtitle">Một giao dịch đồng thời thể hiện XSC nhận dầu từ bồn Xưởng Clinker và sử dụng ngay cho đúng xe, thiết bị hoặc mục đích công việc.</div></div><div className="page-head-actions"><ExcelImportDialog consumers={consumers.map(c=>({id:String(c.id),name:String(c.name)}))}/><ManualTransactionDialog consumers={consumers.map(c=>({id:String(c.id),name:String(c.name),requires_work_area:Boolean(c.requires_work_area)}))} employees={employees.map(e=>({employee_no:String(e.employee_no),full_name:String(e.full_name),unit_code:String(e.unit_code)}))}/></div></div></div>
 
     <form className="card card-body" method="get"><div className="form-grid">
-      <div><label className="label">Từ ngày</label><input className="input" type="date" name="from" defaultValue={from}/></div>
-      <div><label className="label">Đến ngày</label><input className="input" type="date" name="to" defaultValue={to}/></div>
+      <div><label className="label" htmlFor="tx-year">Năm</label><TransactionYearSelect years={years} value={yearSel}/><div className="field-hint">Mặc định năm hiện tại. Nhập Từ ngày/Đến ngày nếu muốn xem khoảng khác.</div></div>
+      <div className="tx-date-range"><div><label className="label" htmlFor="tx-from">Từ ngày</label><input id="tx-from" className="input" type="date" name="from" defaultValue={fromParam}/></div>
+      <div><label className="label" htmlFor="tx-to">Đến ngày</label><input id="tx-to" className="input" type="date" name="to" defaultValue={toParam}/></div></div>
       <div><label className="label">Đối tượng</label><select className="select" name="consumer" defaultValue={consumer}><option value="">Tất cả</option>{consumers.map(c=><option key={String(c.id)} value={String(c.id)}>{String(c.name)}</option>)}</select></div>
       <div><label className="label">SDB / Họ tên</label><input className="input" name="employee" defaultValue={employee} placeholder="Nhập SDB hoặc họ tên"/></div>
     </div><div className="spacer"/><div className="actions"><button className="btn btn-primary">Lọc dữ liệu</button><Link href="/transactions" className="btn btn-secondary">Xóa lọc</Link></div></form>
 
     <div className="spacer"/>
     <div className="tx-kpis">
-      <div className="stat"><div className="stat-icon"><ReceiptText size={21}/></div><div><div className="stat-label">Tổng giao dịch</div><div className="stat-value">{numberVi(transactionCount)}</div><div className="tx-kpi-note">Theo bộ lọc hiện tại</div></div></div>
-      <div className="stat"><div className="stat-icon"><Droplet size={21}/></div><div><div className="stat-label">Tổng số lít</div><div className="stat-value">{numberVi(total)} L</div><div className="tx-kpi-note">Số lít hiệu lực</div></div></div>
-      <div className="stat"><div className="stat-icon"><Trophy size={21}/></div><div className="tx-kpi-grow"><div className="stat-label">Đối tượng sử dụng nhiều nhất</div><div className="tx-kpi-name">{top?String(top.name):"Chưa có dữ liệu"}</div><div className="tx-kpi-note">{top?`${numberVi(top.liters)} L trong khoảng lọc`:"-"}</div></div></div>
+      <div className="stat"><div className="stat-icon"><ReceiptText size={21}/></div><div><div className="stat-label">Tổng giao dịch {year?`năm ${year}`:""}</div><div className="stat-value">{numberVi(transactionCount)}</div><div className="tx-kpi-note">Theo {scopeLabel}{consumer||employee?" (có lọc thêm)":""}</div></div></div>
+      <div className="stat"><div className="stat-icon"><Droplet size={21}/></div><div><div className="stat-label">Tổng số lít {year?`năm ${year}`:""}</div><div className="stat-value">{numberVi(total)} L</div><div className="tx-kpi-note">Số lít hiệu lực theo {scopeLabel}</div></div></div>
+      <div className="stat"><div className="stat-icon"><Trophy size={21}/></div><div className="tx-kpi-grow"><div className="stat-label">Đối tượng sử dụng nhiều nhất</div><div className="tx-kpi-name">{top?String(top.name):"Chưa có dữ liệu"}</div><div className="tx-kpi-note">{top?`${numberVi(top.liters)} L trong ${scopeLabel}`:"-"}</div></div></div>
     </div>
     <div className="spacer"/>
 
-    <TransactionChart data={chartData} mode={chartMode}/>
+    <TransactionChart data={chartData} mode={chartMode} subtitle={year?`Tổng hợp theo tháng trong năm ${year}. Chọn năm khác ở bộ lọc phía trên.`:undefined}/>
     <div className="spacer"/>
 
     <section className="card"><div className="table-wrap"><table className="tx-table"><thead><tr><th>Thời gian</th><th>CBCNV</th><th>Đơn vị</th><th className="tx-col-consumer">Đối tượng</th><th>Khu vực</th><th className="tx-col-num">Số lít</th><th>Nguồn nhập</th><th>Trạng thái</th><th><span className="sr-only">Thao tác</span></th></tr></thead><tbody>
