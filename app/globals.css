@@ -549,3 +549,7 @@ input.sr-only:focus-visible + .import-drop, .import-drop:focus-within { box-shad
 /* Điện thoại: giữ chữ ô nhập 16px để iOS không tự phóng to */
 @media (max-width:620px){ .input, .select, .textarea { font-size:16px; } }
 @media (pointer:coarse){ .tx-detail-btn { min-height:44px; } }
+
+/* Giao dịch: ô Từ ngày/Đến ngày nằm chung một cột cạnh ô Năm */
+.tx-date-range { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+@media (max-width:380px){ .tx-date-range { grid-template-columns:1fr; } }

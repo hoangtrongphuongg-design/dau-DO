@@ -8,13 +8,13 @@ type Point = {
   transactions: number;
 };
 
-export function TransactionChart({ data, mode }:{ data:Point[]; mode:"day"|"month" }) {
+export function TransactionChart({ data, mode, subtitle: subtitleOverride }:{ data:Point[]; mode:"day"|"month"; subtitle?:string }) {
   const max = Math.max(...data.map(d=>d.liters), 1);
   const minWidth = mode === "day" ? Math.max(760, data.length * 34) : Math.max(620, data.length * 68);
   const title = mode === "day" ? "Lượng dầu theo ngày" : "Lượng dầu theo tháng";
-  const subtitle = mode === "day"
+  const subtitle = subtitleOverride ?? (mode === "day"
     ? "Khoảng lọc nằm trong cùng một tháng nên biểu đồ tự tổng hợp theo ngày."
-    : "Khoảng lọc qua nhiều tháng nên biểu đồ tự tổng hợp theo tháng.";
+    : "Khoảng lọc qua nhiều tháng nên biểu đồ tự tổng hợp theo tháng.");
 
   return <section className="card tx-chart-card">
     <div className="finance-section-title">
