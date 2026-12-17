@@ -26,15 +26,15 @@ export function EmployeeCreateForm({units}:{units:{id:string;code:string}[]}) {
 
   return <>
     <form className="card card-body" onSubmit={submit}>
-      <h3 style={{marginTop:0,display:"flex",gap:9,alignItems:"center",color:"#16456f"}}><UserPlus size={20}/>Thêm CBCNV</h3>
+      <h3 className="form-card-title"><UserPlus size={20}/>Thêm CBCNV</h3>
       <div className="form-grid">
         <div><label className="label">Số danh bộ</label><Input name="employee_no" inputMode="numeric" maxLength={5} required/></div>
         <div><label className="label">Họ tên</label><Input name="full_name" required/></div>
         <div><label className="label">Đơn vị gốc</label><select name="unit_id" className="select" required><option value="">-- Chọn --</option>{units.map(u=><option key={u.id} value={u.id}>{u.code}</option>)}</select></div>
         <div><label className="label">Chức danh</label><Input name="job_title"/></div>
         <div><label className="label">PIN 4 số</label><Input name="pin" inputMode="numeric" maxLength={4} type="password" required/></div>
+        <div className="form-grid-actions"><button className="btn btn-primary" disabled={loading}>{loading?'Đang lưu...':'Thêm CBCNV'}</button></div>
       </div>
-      <div className="spacer"/><button className="btn btn-primary" disabled={loading}>{loading?'Đang lưu...':'Thêm CBCNV'}</button>
     </form>
     <ActionModal open={modal.open} tone={modal.tone} title={modal.title} description={modal.description} onClose={()=>{const success=modal.tone==="success";setModal(m=>({...m,open:false}));if(success)window.location.reload();}}/>
   </>;

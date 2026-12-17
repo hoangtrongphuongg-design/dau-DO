@@ -553,3 +553,45 @@ input.sr-only:focus-visible + .import-drop, .import-drop:focus-within { box-shad
 /* Giao dịch: ô Từ ngày/Đến ngày nằm chung một cột cạnh ô Năm */
 .tx-date-range { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 @media (max-width:380px){ .tx-date-range { grid-template-columns:1fr; } }
+
+/* ===== Bố cục gọn (V1.0.16): đầu trang, form lọc, thẻ số liệu ===== */
+.content { padding:18px 20px; }
+.page-head { padding:14px 20px; margin-bottom:14px; border-radius:16px; }
+.page-title { font-size:22px; line-height:1.25; }
+.page-subtitle { font-size:13px; margin-top:3px; line-height:1.45; }
+.card-body { padding:16px; }
+.spacer { height:14px; }
+.form-grid { gap:12px; }
+.label { margin-bottom:5px; }
+.form-card-title { margin:0 0 12px; display:flex; gap:9px; align-items:center; color:#16456f; font-size:15px; }
+.form-grid-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; align-self:end; }
+.form-actions-row { margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; }
+.quick-actions { gap:10px; margin-bottom:14px; }
+.quick-link { padding:10px 12px; }
+.quick-icon { width:36px; height:36px; border-radius:10px; }
+.grid-cards { gap:12px; margin-top:14px; }
+.stat { padding:14px; gap:11px; border-radius:16px; }
+.stat-icon { width:40px; height:40px; flex-basis:40px; border-radius:12px; }
+.stat-value { font-size:22px; margin-top:2px; }
+/* Ngân sách: số tiền dài co theo độ rộng thẻ, không tràn ra ngoài */
+.finance-kpi { padding:14px; gap:11px; }
+.finance-kpi-icon { width:40px; height:40px; flex-basis:40px; }
+.finance-kpi > div { flex:1 1 auto; min-width:0; container-type:inline-size; }
+.finance-kpi strong { font-size:clamp(14px, 10.5cqi, 22px); white-space:nowrap; overflow:visible; text-overflow:clip; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+/* Máy tính (chuột): ô nhập và nút thấp hơn một chút */
+@media (pointer:fine) {
+  .input, .select { min-height:40px; padding:8px 12px; }
+  .btn:not(.tx-detail-btn) { min-height:40px; padding:8px 14px; }
+}
+/* Màn hình rộng: form 4 cột để đỡ tốn chiều cao */
+@media (min-width:1101px) {
+  .form-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .form-span-2 { grid-column:span 2; }
+  .form-span-3 { grid-column:span 3; }
+}
+@media (max-width:900px) { .content { padding:14px; } }
+@media (max-width:620px) {
+  .page-head { padding:14px; }
+  .page-title { font-size:20px; }
+  .content { padding:12px; }
+}

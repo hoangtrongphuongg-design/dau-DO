@@ -155,12 +155,13 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
     <div className="page-head"><div style={{display:"flex",justifyContent:"space-between",gap:16,alignItems:"center",flexWrap:"wrap",position:"relative",zIndex:2}}><div><h1 className="page-title">Giao dịch dầu</h1><div className="page-subtitle">Một giao dịch đồng thời thể hiện XSC nhận dầu từ bồn Xưởng Clinker và sử dụng ngay cho đúng xe, thiết bị hoặc mục đích công việc.</div></div><div className="page-head-actions"><ExcelImportDialog consumers={consumers.map(c=>({id:String(c.id),name:String(c.name)}))}/><ManualTransactionDialog consumers={consumers.map(c=>({id:String(c.id),name:String(c.name),requires_work_area:Boolean(c.requires_work_area)}))} employees={employees.map(e=>({employee_no:String(e.employee_no),full_name:String(e.full_name),unit_code:String(e.unit_code)}))}/></div></div></div>
 
     <form className="card card-body" method="get"><div className="form-grid">
-      <div><label className="label" htmlFor="tx-year">Năm</label><TransactionYearSelect years={years} value={yearSel}/><div className="field-hint">Mặc định năm hiện tại. Nhập Từ ngày/Đến ngày nếu muốn xem khoảng khác.</div></div>
-      <div className="tx-date-range"><div><label className="label" htmlFor="tx-from">Từ ngày</label><input id="tx-from" className="input" type="date" name="from" defaultValue={fromParam}/></div>
+      <div><label className="label" htmlFor="tx-year">Năm</label><TransactionYearSelect years={years} value={yearSel}/></div>
+      <div className="tx-date-range form-span-2" title="Nhập Từ ngày/Đến ngày nếu muốn xem khoảng khác năm đã chọn"><div><label className="label" htmlFor="tx-from">Từ ngày</label><input id="tx-from" className="input" type="date" name="from" defaultValue={fromParam}/></div>
       <div><label className="label" htmlFor="tx-to">Đến ngày</label><input id="tx-to" className="input" type="date" name="to" defaultValue={toParam}/></div></div>
       <div><label className="label">Đối tượng</label><select className="select" name="consumer" defaultValue={consumer}><option value="">Tất cả</option>{consumers.map(c=><option key={String(c.id)} value={String(c.id)}>{String(c.name)}</option>)}</select></div>
       <div><label className="label">SDB / Họ tên</label><input className="input" name="employee" defaultValue={employee} placeholder="Nhập SDB hoặc họ tên"/></div>
-    </div><div className="spacer"/><div className="actions"><button className="btn btn-primary">Lọc dữ liệu</button><Link href="/transactions" className="btn btn-secondary">Xóa lọc</Link></div></form>
+      <div className="form-grid-actions actions"><button className="btn btn-primary">Lọc dữ liệu</button><Link href="/transactions" className="btn btn-secondary">Xóa lọc</Link></div>
+    </div></form>
 
     <div className="spacer"/>
     <div className="tx-kpis">

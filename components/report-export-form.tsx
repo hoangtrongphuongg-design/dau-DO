@@ -37,7 +37,7 @@ export function ReportExportForm({consumers}:{consumers:Consumer[]}){
         <div><label className="label">Đối tượng</label><select className="select" name="consumer"><option value="">Tất cả</option>{consumers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
         <div><label className="label">Đơn vị gốc CBCNV</label><input className="input" name="unit" placeholder="Ví dụ: XSC"/></div>
       </div>
-      <div className="spacer"/><button className="btn btn-primary" type="submit" disabled={loading}><Download size={18}/>{loading?"Đang tạo file...":"Xuất Excel"}</button>
+      <div className="form-actions-row"><button className="btn btn-primary" type="submit" disabled={loading}><Download size={18}/>{loading?"Đang tạo file...":"Xuất Excel"}</button></div>
     </form>
     <ActionModal open={modal.open} tone={modal.tone} title={modal.title} description={modal.description} onClose={()=>setModal(m=>({...m,open:false}))}/>
   </>;
