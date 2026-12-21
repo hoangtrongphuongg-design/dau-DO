@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Car, Droplet, FileSpreadsheet, KeyRound, ReceiptText, Users, WalletCards } from "lucide-react";
+import { Car, Droplet, FileSpreadsheet, Fuel, KeyRound, ReceiptText, WalletCards } from "lucide-react";
 import { sql } from "@/lib/db";
 import { numberVi } from "@/lib/utils";
 import { formatDateTime } from "@/lib/time";
@@ -36,6 +36,7 @@ export default async function DashboardPage() {
   ]);
 
   const m = metrics[0] || {};
+  const monthLabel = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit"}).format(new Date()).split("-").reverse().join("/");
   const max = Math.max(...breakdown.map(r=>Number(r.liters)), 1);
 
   return <>
@@ -55,7 +56,7 @@ export default async function DashboardPage() {
     <div className="grid-cards">
       <div className="stat"><div className="stat-icon"><Droplet size={22}/></div><div><div className="stat-label">Lượng dầu hôm nay</div><div className="stat-value">{numberVi(m.today_liters)} L</div></div></div>
       <div className="stat"><div className="stat-icon"><ReceiptText size={22}/></div><div><div className="stat-label">Giao dịch trong tháng</div><div className="stat-value">{numberVi(m.month_transactions)}</div></div></div>
-      <div className="stat"><div className="stat-icon"><Users size={22}/></div><div><div className="stat-label">CBCNV đang hoạt động</div><div className="stat-value">{numberVi(m.active_employees)}</div></div></div>
+      <div className="stat"><div className="stat-icon"><Fuel size={22}/></div><div><div className="stat-label">Lít dầu đã châm tháng {monthLabel}</div><div className="stat-value">{numberVi(m.month_liters)} L</div></div></div>
       <div className="stat"><div className="stat-icon"><QrCodeIcon/></div><div><div className="stat-label">Đối tượng nhận dầu</div><div className="stat-value">{numberVi(m.active_consumers)}</div></div></div>
     </div>
 
