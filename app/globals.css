@@ -595,3 +595,10 @@ input.sr-only:focus-visible + .import-drop, .import-drop:focus-within { box-shad
   .page-title { font-size:20px; }
   .content { padding:12px; }
 }
+
+/* Nút về trang chủ chung nmbp.company */
+.portal-home { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; min-width:44px; padding:0 14px; border-radius:12px; background:var(--brand); color:#fff; font-size:14px; font-weight:700; white-space:nowrap; text-decoration:none; }
+.portal-home:hover { filter:brightness(1.12); }
+.portal-home:focus-visible { outline:3px solid #f5b301; outline-offset:2px; }
+@media (max-width:620px) { .portal-home { padding:0; width:44px; } .portal-home span { display:none; } .topbar-left { gap:8px; } }
+@media print { .portal-home { display:none !important; } }

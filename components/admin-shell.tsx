@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, Car, FileSpreadsheet, KeyRound, LogOut, Menu, ReceiptText, UserCircle2, Users, WalletCards, X } from "lucide-react";
+import { BarChart3, Car, FileSpreadsheet, House, KeyRound, LogOut, Menu, ReceiptText, UserCircle2, Users, WalletCards, X } from "lucide-react";
 import { ActionModal } from "@/components/ui/action-modal";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import type { ReactNode } from "react";
@@ -80,6 +80,7 @@ export function AdminShell({ username, children }: { username: string; children:
       <main className="main">
         <header className="topbar">
           <div className="topbar-left">
+            <a href="https://nmbp.company" className="portal-home" aria-label="Về trang chủ nmbp.company"><House size={18} aria-hidden="true"/><span>Trang chủ</span></a>
             <button type="button" className="mobile-menu-button" onClick={() => setDrawer(true)} aria-label="Mở menu"><Menu size={21}/></button>
             <div>
               <div className="topbar-brand">DẦU XSC</div>
