@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { sql } from "@/lib/db";
 
 export const ADMIN_COOKIE_NAME = "dau_xsc_admin";
-export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 12;
+export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 8; // 8 giờ
 
 function sessionSecret() {
   const value = process.env.SESSION_SECRET?.trim();
@@ -19,7 +19,7 @@ export async function createAdminToken(user: { id: string; username: string }) {
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(user.id)
     .setIssuedAt()
-    .setExpirationTime("12h")
+    .setExpirationTime(`${ADMIN_SESSION_MAX_AGE}s`)
     .sign(sessionSecret());
 }
 
