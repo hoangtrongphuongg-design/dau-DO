@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Eye, EyeOff, LockKeyhole, LogIn, UserRound } from "lucide-react";
+import { Eye, EyeOff, House, LockKeyhole, LogIn, UserRound } from "lucide-react";
 import { ActionModal } from "@/components/ui/action-modal";
 
 export function LoginForm() {
@@ -84,6 +84,7 @@ export function LoginForm() {
           <LogIn size={20} /> {loading ? "Đang kiểm tra..." : "Đăng nhập"}
         </button>
         <p className="lg-note">Nhập tài khoản và mật khẩu đã được cấp. Quên mật khẩu, liên hệ quản trị viên.</p>
+        <a href="https://nmbp.company" className="login-home"><House size={20} aria-hidden="true" /> Về trang chủ</a>
       </form>
 
       <ActionModal

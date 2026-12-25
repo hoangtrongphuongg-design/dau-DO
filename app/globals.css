@@ -602,3 +602,7 @@ input.sr-only:focus-visible + .import-drop, .import-drop:focus-within { box-shad
 .portal-home:focus-visible { outline:3px solid #f5b301; outline-offset:2px; }
 @media (max-width:620px) { .portal-home { padding:0; width:44px; } .portal-home span { display:none; } .topbar-left { gap:8px; } }
 @media print { .portal-home { display:none !important; } }
+/* Nút về trang chủ chung nmbp.company ở ô đăng nhập. */
+.login-home { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 9px 14px; border: 1px solid #004a8f; border-radius: 9px; background: #fff; color: #004a8f; font-size: 15px; font-weight: 700; text-decoration: none; }
+.login-home:hover { background: #eef5fc; }
+.login-home:focus-visible { outline: 3px solid #f5b301; outline-offset: 2px; }
