@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { OpeningScreen } from "@/components/opening-screen";
 import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi">
-      <body>{children}</body>
+      <body>
+        <OpeningScreen name="Dầu Diesel – XSC" />
+        {children}
+      </body>
     </html>
   );
 }
