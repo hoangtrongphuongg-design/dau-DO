@@ -50,7 +50,7 @@ export async function POST(req: Request) {
 
     await clearFailures("admin_login", key);
 
-    const seconds = sessionSecondsFor(req.headers.get("user-agent"));
+    const seconds = sessionSecondsFor(req.headers.get("user-agent"), req.headers.get("cookie"));
     const token = await createAdminToken({
       id: String(user.id),
       username: String(user.username),
