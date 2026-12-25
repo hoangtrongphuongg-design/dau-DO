@@ -6,9 +6,11 @@ import { APP_NAME } from "@/lib/constants";
 export const metadata: Metadata = {
   title: APP_NAME,
   description: "Theo dõi lượng dầu Xưởng Sửa chữa nhận và sử dụng",
+  appleWebApp: { capable: false, title: "Dầu" },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     shortcut: "/icon.svg",
+    apple: "/apple-icon.png",
   },
 };
 
