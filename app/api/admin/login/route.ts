@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { sql } from "@/lib/db";
 import { ADMIN_COOKIE_NAME, adminCookieOptions, createAdminToken } from "@/lib/auth";
+import { sessionSecondsFor } from "@/lib/session-device";
 import { clearFailures, getClientIp, isRateLimited, registerFailure } from "@/lib/security";
 import { audit } from "@/lib/audit";
 
@@ -49,13 +50,14 @@ export async function POST(req: Request) {
 
     await clearFailures("admin_login", key);
 
+    const seconds = sessionSecondsFor(req.headers.get("user-agent"));
     const token = await createAdminToken({
       id: String(user.id),
       username: String(user.username),
-    });
+    }, seconds);
 
     const response = NextResponse.json({ ok: true });
-    response.cookies.set(ADMIN_COOKIE_NAME, token, adminCookieOptions());
+    response.cookies.set(ADMIN_COOKIE_NAME, token, adminCookieOptions(seconds));
 
     // Audit không được phép làm hỏng một lần đăng nhập đã xác thực thành công.
     try {

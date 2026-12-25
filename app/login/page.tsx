@@ -3,9 +3,10 @@ import { LoginForm } from "@/components/login-form";
 import { getAdmin } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ "het-phien"?: string }> }) {
   const admin = await getAdmin();
   if (admin) redirect("/dashboard");
+  const sessionEnded = Boolean((await searchParams)["het-phien"]);
 
   return (
     <div className="lg-page">
@@ -86,7 +87,7 @@ export default async function LoginPage() {
             <p>Hệ thống theo dõi nhận dầu · Xưởng Sửa chữa. Đăng nhập trang quản trị.</p>
           </header>
 
-          <LoginForm />
+          <LoginForm sessionEnded={sessionEnded} />
         </section>
 
         <div className="lg-foot">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Eye, EyeOff, House, LockKeyhole, LogIn, UserRound } from "lucide-react";
 import { ActionModal } from "@/components/ui/action-modal";
 
-export function LoginForm() {
+export function LoginForm({ sessionEnded = false }: { sessionEnded?: boolean }) {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [modal, setModal] = useState<{open:boolean; tone:"success"|"error"; title:string; description:string}>({
@@ -63,6 +63,7 @@ export function LoginForm() {
   return (
     <>
       <form onSubmit={submit} className="lg-body">
+        {sessionEnded ? <p className="login-ended" role="status">Phiên đăng nhập đã hết. Trên máy tính, mỗi lần đăng nhập dùng được 12 giờ, mời bạn đăng nhập lại.</p> : null}
         <label className="lg-field">
           <span>Tài khoản</span>
           <div className="lg-input">
